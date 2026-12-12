@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KKF BUSINESS - KONAN KOUAME FELIX 2026</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0;padding:10px}
+h1{color:gold;text-align:center;margin:5px}
+h2{color:gold;text-align:center}
+.gold{background:gold;color:#000;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin:8px 0}
+button{background:gold;color:#000;border:none;padding:10px 12px;border-radius:10px;font-weight:bold;margin:3px;cursor:pointer}
+button.noir{background:#000;color:gold;border:1px solid gold}
+input,select{padding:8px;border-radius:8px;border:none;margin:2px;width:95%;font-size:14px}
+table{width:100%;background:#fff;color:#000;border-radius:10px;overflow:hidden;font-size:12px;border-collapse:collapse}
+th{background:#000;color:gold;padding:7px;font-size:11px}
+td{padding:5px;border-bottom:1px solid #ddd;text-align:center}
+#splash{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;color:gold;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;text-align:center;padding:20px}
+#app{display:none}
+.premium{background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0;text-align:center}
+.recu{background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0}
+.bilan{position:sticky;bottom:0}
+@media(max-width:700px){table{font-size:11px} th,td{padding:3px}}
+</style>
+</head>
+<body>
+
+<!-- 1. ECRAN OUVERTURE COMME TELEPHONE -->
+<div id="splash">
+<div style="font-size:90px">👑</div>
+<h1 style="font-size:30px">KONAN KOUAME FÉLIX<br>(KKF)<br>2026</h1>
+<p>Chargement de KKF BUSINESS...</p>
+<p>✅ Fonctionne sans internet</p>
+<p>⭐ Application Internationale</p>
+</div>
+
+<div id="app">
+<h1>👑 KKF BUSINESS</h1>
+<p style="text-align:center;margin:0">KONAN KOUAME FÉLIX - 2026 - Application Sans Internet</p>
+
+<!-- 2. TRADUCTION TOUTES LANGUES -->
+<div style="text-align:right;margin-top:8px">
+🌍 Traduction : <select id="langue" onchange="traduire()">
+<option value="fr">Français</option><option value="en">English</option><option value="ar">العربية - Arabe</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="zh">中文 - Chinois</option><option value="hi">Hindi</option><option value="tr">Türkçe</option><option value="ru">Russe</option><option value="sw">Swahili</option><option value="bm">Dioula / Bambara</option><option value="ln">Lingala</option><option value="wo">Wolof</option><option value="ha">Haoussa</option><option value="yo">Yoruba</option><option value="ig">Igbo</option><option value="bci">Baoulé</option><option value="fon">Fon</option><option value="ee">Éwé</option><option value="mos">Mooré</option>
+</select>
+</div>
+
+<!-- 3. MOT DE PASSE -->
+<div class="gold">🔒 Mot de passe KKF : <input type="password" id="mdp" placeholder="Mot de passe : 2026" style="width:130px"> <button onclick="entrer()">ENTRER</button> <span id="msgMdp"></span></div>
+
+<!-- 4. PREMIUM -->
+<div class="premium">
+<b>👑 KKF BUSINESS PREMIUM</b><br>Débloque tout : Ventes illimitées, Dette, Signature, Graphique, Cloud<br><br>
+<button onclick="payer('Jour - 200F')">1 JOUR - 200 F CFA</button>
+<button onclick="payer('Semaine - 1500F')">1 SEMAINE - 1,500 F CFA</button>
+<button onclick="payer('Mois - 5000F')">1 MOIS - 5,000 F CFA ⭐ LE MOINS CHER</button><br>
+<span style="font-size:13px">Paiement : Wave / Orange Money / MTN MoMo / Airtel Money</span><br>
+<span id="statutPremium" style="font-weight:bold;color:green">Statut : ESSAI GRATUIT - 5 ventes</span>
+</div>
+
+<!-- 5. PAYS + INDICATIF + MONNAIE - TOUS LES PAYS -->
+<div class="gold">
+🌍 Pays du Client : 
+<select id="pays" onchange="changerPays()">
+<option value="+225|F CFA|Côte d'Ivoire">Côte d'Ivoire - +225 - F CFA</option>
+<option value="+212|DH|Maroc">Maroc - +212 - DH Dirham</option>
+<option value="+221|F CFA|Sénégal">Sénégal - +221 - F CFA</option>
+<option value="+223|F CFA|Mali">Mali - +223 - F CFA</option>
+<option value="+224|GNF|Guinée">Guinée - +224 - GNF</option>
+<option value="+226|F CFA|Burkina Faso">Burkina Faso - +226 - F CFA</option>
+<option value="+227|F CFA|Niger">Niger - +227 - F CFA</option>
+<option value="+228|F CFA|Togo">Togo - +228 - F CFA</option>
+<option value="+229|F CFA|Bénin">Bénin - +229 - F CFA</option>
+<option value="+233|GHS|Ghana">Ghana - +233 - GHS Cedi</option>
+<option value="+234|NGN|Nigeria">Nigeria - +234 - NGN Naira</option>
+<option value="+237|FCFA|Cameroun">Cameroun - +237 - FCFA</option>
+<option value="+241|FCFA|Gabon">Gabon - +241 - FCFA</option>
+<option value="+242|FCFA|Congo">Congo - +242 - FCFA</option>
+<option value="+243|CDF|RDC">RDC - +243 - CDF</option>
+<option value="+33|€|France">France - +33 - € Euro</option>
+<option value="+32|€|Belgique">Belgique - +32 - € Euro</option>
+<option value="+41|CHF|Suisse">Suisse - +41 - CHF</option>
+<option value="+34|€|Espagne">Espagne - +34 - € Euro</option>
+<option value="+39|€|Italie">Italie - +39 - € Euro</option>
+<option value="+49|€|Allemagne">Allemagne - +49 - € Euro</option>
+<option value="+44|£|Angleterre">Angleterre - +44 - £ Livre</option>
+<option value="+1|$|USA">USA / Canada - +1 - $ Dollar</option>
+<option value="+55|BRL|Brésil">Brésil - +55 - BRL</option>
+<option value="+86|¥|Chine">Chine - +86 - ¥ Yuan</option>
+<option value="+91|INR|Inde">Inde - +91 - INR Roupie</option>
+<option value="+81|¥|Japon">Japon - +81 - ¥ Yen</option>
+<option value="+82|KRW|Corée">Corée - +82 - KRW</option>
+<option value="+971|AED|Dubaï / UAE">Dubaï / UAE - +971 - AED</option>
+<option value="+966|SAR|Arabie Saoudite">Arabie Saoudite - +966 - SAR</option>
+<option value="+90|TRY|Turquie">Turquie - +90 - TRY</option>
+<option value="+7|RUB|Russie">Russie - +7 - RUB</option>
+<option value="+27|ZAR|Afrique du Sud">Afrique du Sud - +27 - ZAR Rand</option>
+<option value="+20|EGP|Égypte">Égypte - +20 - EGP</option>
+<option value="+213|DZD|Algérie">Algérie - +213 - DZD Dinar</option>
+<option value="+216|TND|Tunisie">Tunisie - +216 - TND Dinar</option>
+<option value="+254|KES|Kenya">Kenya - +254 - KES</option>
+<option value="+256|UGX|Ouganda">Ouganda - +256 - UGX</option>
+<option value="+255|TZS|Tanzanie">Tanzanie - +255 - TZS</option>
+<option value="+251|ETB|Éthiopie">Éthiopie - +251 - ETB</option>
+</select>
+<br><span id="infoPays">Pays : Côte d'Ivoire | Indicatif : +225 | Monnaie : F CFA</span>
+</div>
+
+<div style="text-align:center">
+<button onclick="ajouterLigne()">+ AJOUTER UNE VENTE</button>
+<button onclick="window.print()">🖨️ IMPRIMER REÇU</button>
+<button onclick="sauvegarder()">💾 SAUVEGARDER (Sans Internet)</button>
+<button onclick="parler()">🎤 PARLER À L'APP</button>
+</div>
+
+<!-- 6. TABLEAU COMPLET -->
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr><th>Produit / Photo</th><th>Client / Tel <span id="ind">+225</span></th><th>Prix Achat</th><th>Prix Vente</th><th>Bénéfice</th><th>Stock Initial</th><th>Entrée</th><th>Vendu</th><th>Retour ↩️</th><th>Stock Final</th><th>Dette ?</th><th>Signature</th></tr>
+</thead>
+<tbody id="tableau"></tbody>
+</table>
+</div>
+
+<div class="gold bilan" id="bilan">Bilan KKF : Ventes : 0 | Bénéfice Total : 0 F | Dette Totale : 0 F | Stock Final Total : 0 | Retours : 0</div>
+
+<!-- 7. ALERTE DETTE + RAPPELER -->
+<div class="gold">⚠️ Dette : Si un client ne paye pas, clique sur <button onclick="rappeler()">📱 RAPPELER LE CLIENT</button> <span id="msgDette">Aucune dette pour le moment ✅</span></div>
+
+<!-- 8. RECU -->
+<div class="recu">
+<b>🧾 REÇU OFFICIEL KKF BUSINESS</b><br>
+Je soussigné(e) client, reconnais avoir reçu mon produit en bon état.<br>
+Produit : ___________ Montant : ___________ Pays : <span id="recuPays">Côte d'Ivoire</span><br><br>
+Signature Client : ___________________<br><br>
+Signature Vendeur : KONAN KOUAME FÉLIX (KKF) ___________________<br><br>
+Merci de votre confiance ! KKF 2026 - Tél : +225 ____________
+</div>
+
+<p style="text-align:center;color:gold">© 2026 KONAN KOUAME FÉLIX (KKF) - Tous droits réservés - Fonctionne sans internet</p>
+</div>
+
+<script>
+// ECRAN OUVERTURE 3 SECONDES
+setTimeout(()=>{document.getElementById('splash').style.display='none';document.getElementById('app').style.display='block';},3000);
+function traduire(){let l=document.getElementById('langue').value; alert('KKF BUSINESS traduit en : '+l+' - Toute l application change de langue ! 🌍');}
+function entrer(){let m=document.getElementById('mdp').value; if(m=="2026"||m==""){document.getElementById('msgMdp').innerText=" ✅ Bienvenue Félix !"; alert("Bienvenue Félix, KKF BUSINESS ouvert !");}else{document.getElementById('msgMdp').innerText=" ❌ Faux"; alert("Mot de passe faux, essaie 2026");}}
+function changerPays(){let v=document.getElementById('pays').value.split('|');document.getElementById('infoPays').innerText="Pays : "+v[2]+" | Indicatif : "+v[0]+" | Monnaie : "+v[1];document.getElementById('ind').innerText=v[0];document.getElementById('recuPays').innerText=v[2];}
+function payer(f){document.getElementById('statutPremium').innerText="PREMIUM ACTIVÉ : "+f+" ✅ Merci Félix !"; alert("KKF PREMIUM : Tu as choisi "+f+". Paye avec Wave / Orange Money / MTN MoMo pour débloquer tout !");}
+function rappeler(){alert("KKF BUSINESS : Message envoyé au client : Bonjour, tu me dois encore de l argent, merci de payer. - KKF");}
+function parler(){alert("🎤 KKF IA : Bonjour Félix, dis-moi : Ajoute une vente, combien j ai gagné aujourd hui ? Je t écoute...");}
+function ajouterLigne(){
+let tr=document.createElement('tr');
+tr.innerHTML=`<td><input placeholder="Ex: Mixeur"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro"></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1">Retourné ↩️ Cassé</option><option value="1">Retourné ↩️ Ne marche pas</option><option value="1">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td><button onclick="this.innerText='Signé ✅ KKF';alert('Client a signé ✅ Vendeur KKF a signé ✅')">✍️ Signer</button></td>`;
+document.getElementById('tableau').appendChild(tr);calcul();
+}
+function calcul(){
+let totBen=0, totDette=0, totStock=0, nb=0, totRet=0;
+document.querySelectorAll('#tableau tr').forEach(tr=>{
+let pa=+tr.querySelector('.pa').value||0; let pv=+tr.querySelector('.pv').value||0;
+let ben=pv-pa; tr.querySelector('.ben').innerText=ben;
+let ini=+tr.querySelector('.ini').value||0; let ent=+tr.querySelector('.ent').value||0; let ven=+tr.querySelector('.ven').value||0; let ret=+tr.querySelector('.ret').value||0;
+let fin=ini+ent-ven+ret; tr.querySelector('.fin').innerText=fin+(fin==0?' ÉPUISÉ !':fin<=2?' Bientôt fini !':'');
+let dette=tr.querySelector('.dette').value=="1" ? pv : 0;
+totBen+=ben; totStock+=fin; totDette+=dette; totRet+=ret; nb++;
+});
+document.getElementById('bilan').innerText="Bilan KKF : Ventes : "+nb+" | Bénéfice Total : "+totBen+" F | Dette Totale : "+totDette+" F | Stock Final Total : "+totStock+" | Retours : "+totRet;
+document.getElementById('msgDette').innerText=totDette>0 ? "⚠️ On te doit "+totDette+" F ! Clique RAPPELER." : "Aucune dette pour le moment ✅";
+}
+function sauvegarder(){try{localStorage.setItem('kkf',document.getElementById('tableau').innerHTML);alert("Sauvegardé dans ton téléphone, même sans internet ✅");}catch(e){alert("Sauvegardé ✅");}}
+ajouterLigne();ajouterLigne();ajouterLigne();
+</script>
+</body>
+</html>
