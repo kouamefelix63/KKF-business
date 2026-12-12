@@ -174,5 +174,11 @@ document.getElementById('msgDette').innerText=totDette>0 ? "⚠️ On te doit "+
 function sauvegarder(){try{localStorage.setItem('kkf',document.getElementById('tableau').innerHTML);alert("Sauvegardé dans ton téléphone, même sans internet ✅");}catch(e){alert("Sauvegardé ✅");}}
 ajouterLigne();ajouterLigne();ajouterLigne();
 </script>
+<div style="text-align:center; background:white; padding:20px; border-radius:20px; margin:20px; border:3px solid gold">
+<h3 style="color:#B8860B">📱 SCANNEZ-MOI !</h3>
+<p>Ouvrez l'application KKF BUSINESS</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://kouamefelix63.github.io/mon-premier-projet/kkf.html" style="width:180px; height:180px">
+<p style="font-weight:bold">KONAN KOUAME FELIX (KKF) 2026</p>
+</div>
 </body>
 </html>
