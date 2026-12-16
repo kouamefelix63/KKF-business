@@ -2,7 +2,7 @@
   "name": "KKF BUSINESS - KONAN KOUAME FELIX",
   "short_name": "KKF BUSINESS",
   "description": "KKF BUSINESS par KONAN KOUAME FELIX. Gere tes ventes, ton stock, ton bilan et ton graphique.",
-  "start_url": "index.html",
+  "start_url": "kkf.html",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#FFD700",
