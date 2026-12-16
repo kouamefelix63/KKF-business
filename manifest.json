@@ -1,17 +1,23 @@
 {
   "name": "KKF BUSINESS - KONAN KOUAME FELIX",
   "short_name": "KKF BUSINESS",
-  "description": "KKF BUSINESS par KONAN KOUAME FELIX. Gere tes ventes, ton stock, ton bilan et ton graphique. Fonctionne sans internet.",
-  "start_url": "kkf.html",
+  "description": "KKF BUSINESS par KONAN KOUAME FELIX. Gere tes ventes, ton stock, ton bilan et ton graphique.",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#FFD700",
   "icons": [
     {
-      "src": "kkf-logo(1).jpg",
-      "sizes": "512x512",
+      "src": "kkf-logo[1].jpg",
+      "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any"
+    },
+    {
+      "src": "kkf-logo[1].jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
