@@ -13,6 +13,7 @@ h2{color:gold;text-align:center}
 .gold{background:gold;color:#000;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin:8px 0}
 button{background:gold;color:#000;border:none;padding:10px 12px;border-radius:10px;font-weight:bold;margin:3px;cursor:pointer}
 button.noir{background:#000;color:gold;border:1px solid gold}
+button.actif{background:#000;color:gold;border:2px solid gold}
 input,select{padding:8px;border-radius:8px;border:none;margin:2px;width:95%;font-size:14px}
 table{width:100%;background:#fff;color:#000;border-radius:10px;overflow:hidden;font-size:12px;border-collapse:collapse}
 th{padding:7px;font-size:11px;color:#fff}
@@ -35,11 +36,17 @@ td:nth-child(3){background:#FFEBEE}
 td:nth-child(4){background:#E8F5E9}
 td:nth-child(5){background:#FFF8E1;font-weight:bold}
 td:nth-child(10){background:#F3E5F5;font-weight:bold}
-#splash{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;color:gold;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;text-align:center;padding:20px}
+#splash{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;color:gold;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;text-align:center;padding:20px;overflow-y:auto}
 #app{display:none}
 .premium{background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0;text-align:center}
 .recu{background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0}
 .bilan{position:sticky;bottom:0}
+.bilan-auto{background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0}
+.bilan-auto .box{background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin:6px 0;text-align:center}
+.bilan-auto .box b{font-size:18px}
+.bilan-produit-ligne{background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px;margin:4px 0;text-align:left;font-size:13px}
+.graphique-box{background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0;text-align:center}
+#graphique{width:100%;max-width:700px;background:#fff;border:2px solid gold;border-radius:12px}
 body.mode-jour{background:#f5f5f5;color:#000}
 body.mode-jour h1, body.mode-jour h2{color:#B8860B}
 body.mode-jour .gold{background:#FFD700}
@@ -49,40 +56,49 @@ body.mode-nuit{background:#111;color:#fff}
 </style>
 </head>
 <body>
+<!-- ECRAN D'ACCUEIL : LOGO + NOM + PHOTO -->
 <div id="splash">
-<img src="Kkf-logo(1).jpg" style="width:90%;max-width:350px;border-radius:50%;border:4px solid gold;box-shadow:0 0 30px gold">
-<div style="font-size:90px">👑</div>
-<h1 style="font-size:30px">KONAN KOUAME FÉLIX<br>(KKF)<br>2026</h1>
-<p data-i18n="chargement">Chargement de KKF BUSINESS...</p>
-<p data-i18n="sans_internet">✅ Fonctionne sans internet</p>
-<p data-i18n="internationale">⭐ Application Internationale</p>
+<img src="Kkf-logo(1).jpg" style="width:120px;height:120px;object-fit:cover;border-radius:50%;border:4px solid gold;box-shadow:0 0 30px gold">
+<div style="font-size:60px">👑</div>
+<h1 style="font-size:30px;margin:5px">KONAN KOUAME FÉLIX<br>(KKF)<br>2026</h1>
+<img src="felix-photo.jpg" alt="Konan Kouame Felix" style="width:90%;max-width:320px;height:320px;object-fit:cover;border-radius:20px;border:4px solid gold;box-shadow:0 0 30px gold;margin:10px 0">
+<p style="font-size:18px;font-weight:bold;margin:5px">👋 Bienvenue, Patron KKF !</p>
+<p>Chargement de KKF BUSINESS...</p>
+<p>✅ Fonctionne sans internet</p>
+<p>⭐ Application Internationale</p>
+<button onclick="entrerDansApp()" style="background:gold;color:#000;font-size:18px;padding:12px 25px;margin-top:10px">➡️ ENTRER DANS MON BUSINESS</button>
 </div>
+
 <div id="app">
 <h1>👑 KKF BUSINESS</h1>
-<p style="text-align:center;margin:0" data-i18n="sous_titre">KONAN KOUAME FÉLIX - 2026 - Application Sans Internet</p>
+<div style="text-align:center">
+<img src="felix-photo.jpg" style="width:70px;height:70px;object-fit:cover;border-radius:50%;border:2px solid gold">
+<p style="margin:2px;font-weight:bold">KONAN KOUAME FÉLIX - 2026</p>
+</div>
+<p style="text-align:center;margin:0">Application Sans Internet</p>
 <div style="text-align:center">
 <button onclick="changerMode()" id="btnMode" style="background:#333;color:gold;border:1px solid gold">🌙 MODE NUIT AUTO / ☀️ MODE JOUR AUTO</button>
 </div>
 <div class="gold">
-<span data-i18n="nom_societe">🏢 Nom de la Société :</span> <input type="text" id="nomSociete" placeholder="Écris le nom de ta société" oninput="majSociete()" style="width:200px">
-<br><span data-i18n="num_societe">📞 Numéro de la Société :</span> <input type="text" id="numSociete" placeholder="Ex: +225 / +212 ..." oninput="majSociete()" style="width:200px">
+🏢 Nom de la Société : <input type="text" id="nomSociete" placeholder="Écris le nom de ta société" oninput="majSociete()" style="width:200px">
+<br>📞 Numéro de la Société : <input type="text" id="numSociete" placeholder="Ex: +225 / +212 ..." oninput="majSociete()" style="width:200px">
 </div>
 <div style="text-align:right;margin-top:8px">
-🌍 <span data-i18n="traduction">Traduction :</span> <select id="langue" onchange="traduire()">
+🌍 Traduction : <select id="langue" onchange="traduire()">
 <option value="fr">Français</option><option value="en">English</option><option value="ar">العربية - Arabe</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="zh">中文 - Chinois</option><option value="hi">Hindi</option><option value="tr">Türkçe</option><option value="ru">Russe</option><option value="sw">Swahili</option><option value="bm">Dioula / Bambara</option><option value="ln">Lingala</option><option value="wo">Wolof</option><option value="ha">Haoussa</option><option value="yo">Yoruba</option><option value="ig">Igbo</option><option value="bci">Baoulé</option><option value="fon">Fon</option><option value="ee">Éwé</option><option value="mos">Mooré</option>
 </select>
 </div>
-<div class="gold"><span data-i18n="mdp_label">🔒 Mot de passe KKF :</span> <input type="password" id="mdp" placeholder="Mot de passe : 2026" style="width:130px"> <button onclick="entrer()" data-i18n="entrer">ENTRER</button> <span id="msgMdp"></span></div>
+
+<!-- VERSION GOOGLE : PAS DE PAIEMENT WAVE, PAS DE FAUX PREMIUM -->
 <div class="premium">
-<b>👑 KKF BUSINESS PREMIUM</b><br><span data-i18n="premium_desc">Débloque tout : Ventes illimitées, Dette, Signature, Graphique, Cloud</span><br><br>
-<button onclick="payer('Jour - 200F')">1 JOUR - 200 F CFA</button>
-<button onclick="payer('Semaine - 1500F')">1 SEMAINE - 1,500 F CFA</button>
-<button onclick="payer('Mois - 5000F')">1 MOIS - 5,000 F CFA ⭐ LE MOINS CHER</button><br>
-<span style="font-size:13px" data-i18n="paiement">Paiement : Wave / Orange Money / MTN MoMo / Airtel Money</span><br>
-<span id="statutPremium" style="font-weight:bold;color:green" data-i18n="statut">Statut : ESSAI GRATUIT - 5 ventes</span>
+<b>👑 KKF BUSINESS PREMIUM</b><br>Débloque tout : Ventes illimitées, Dette, Signature, Graphique<br><br>
+<b>⭐ Bientôt disponible sur Google Play</b><br>
+<span style="font-size:13px">Pour le moment, l'application est gratuite pour tous.</span><br>
+<span id="statutPremium" style="font-weight:bold;color:green">Statut : GRATUIT</span>
 </div>
+
 <div class="gold">
-<span data-i18n="pays_client">🌍 Pays du Client :</span>
+🌍 Pays du Client :
 <select id="pays" onchange="changerPays()">
 <option value="+225|F CFA|Côte d'Ivoire">Côte d'Ivoire - +225 - F CFA</option>
 <option value="+212|DH|Maroc">Maroc - +212 - DH Dirham</option>
@@ -128,35 +144,82 @@ body.mode-nuit{background:#111;color:#fff}
 <br><span id="infoPays">Pays : Côte d'Ivoire | Indicatif : +225 | Monnaie : F CFA</span>
 </div>
 <div style="text-align:center">
-<button onclick="ajouterLigne()" data-i18n="ajouter_vente">+ AJOUTER UNE VENTE</button>
-<button onclick="sauvegarder()" data-i18n="sauvegarder">💾 SAUVEGARDER (Sans Internet)</button>
-<button onclick="parler()" data-i18n="parler">🎤 PARLER À L'APP</button>
+<button onclick="ajouterLigne()">+ AJOUTER UNE VENTE</button>
+<button onclick="sauvegarder()">💾 SAUVEGARDER (Sans Internet)</button>
+</div>
+<div style="background:#fff;color:#000;padding:8px;border-radius:10px;margin:8px 0;font-size:13px;text-align:center">
+<b>📦 STOCK FINAL AUTOMATIQUE :</b> Stock Final = Stock d'avant + Entrée - Vendu + Retour. Ne touche pas au Stock Final, il se calcule tout seul à chaque opération ✅
 </div>
 <div style="overflow-x:auto">
 <table>
 <thead>
-<tr><th class="th-produit" data-i18n="th_produit">Produit / Photo</th><th class="th-client" data-i18n="th_client">Client / Tel <span id="ind">+225</span></th><th class="th-achat" data-i18n="th_achat">Prix Achat</th><th class="th-vente" data-i18n="th_vente">Prix Vente</th><th class="th-benef" data-i18n="th_benef">Bénéfice</th><th class="th-stock-init" data-i18n="th_stock_init">Stock Initial</th><th class="th-entree" data-i18n="th_entree">Entrée</th><th class="th-vendu" data-i18n="th_vendu">Vendu</th><th class="th-retour" data-i18n="th_retour">Retour ↩️</th><th class="th-stock-final" data-i18n="th_stock_final">Stock Final</th><th class="th-dette" data-i18n="th_dette">Dette ?</th><th class="th-signature" data-i18n="th_signature">Signature</th></tr>
+<tr><th class="th-produit">Produit / Photo / 📅 Date</th><th class="th-client">Client / Tel <span id="ind">+225</span></th><th class="th-achat">Prix Achat</th><th class="th-vente">Prix Vente</th><th class="th-benef">Bénéfice</th><th class="th-stock-init">Stock Initial</th><th class="th-entree">Entrée</th><th class="th-vendu">Vendu</th><th class="th-retour">Retour ↩️</th><th class="th-stock-final">Stock Final AUTO</th><th class="th-dette">Dette ?</th><th class="th-signature">Signature</th></tr>
 </thead>
 <tbody id="tableau"></tbody>
 </table>
 </div>
 <div class="gold bilan" id="bilan">Bilan KKF : Ventes : 0 | Bénéfice Total : 0 F | Dette Totale : 0 F | Stock Final Total : 0 | Retours : 0</div>
-<div class="gold">⚠️ <span data-i18n="dette_label">Dette : Si un client ne paye pas, clique sur</span> <button onclick="rappeler()" data-i18n="rappeler">📱 RAPPELER LE CLIENT</button> <span id="msgDette" data-i18n="aucune_dette">Aucune dette pour le moment ✅</span></div>
+<div id="alerteStock" style="background:#fff;color:#D32F2F;padding:10px;border-radius:10px;margin:8px 0;font-weight:bold;text-align:center;display:none"></div>
+
+<div class="bilan-auto" id="zoneBilan">
+<h2 style="color:#B8860B;margin:5px">📊 BILAN AUTOMATIQUE KKF</h2>
+<p style="text-align:center;font-size:13px">Choisis une date. Tout se calcule tout seul : jour, semaine, mois, année et par produit.</p>
+<div style="text-align:center">
+📅 Voir le bilan du : <input type="date" id="filtreDate" onchange="calcul()" style="border:1px solid gold;width:180px">
+<button onclick="voirAujourdhui()">📅 AUJOURD'HUI</button>
+<button onclick="voirCetteSemaine()">📆 CETTE SEMAINE</button>
+</div>
+<div style="text-align:center;margin:6px 0">
+Filtre Produit : <select id="filtreProduit" onchange="calcul()" style="border:1px solid gold;width:180px"><option value="TOUS">TOUS LES PRODUITS</option></select>
+</div>
+<div class="box" id="bilanJour">📅 BILAN DU JOUR : 0 F</div>
+<div class="box" id="bilanSemaine">📆 BILAN DE LA SEMAINE : 0 F</div>
+<div class="box" id="bilanMois">📆 BILAN DU MOIS : 0 F</div>
+<div class="box" id="bilanAnnee">📅 BILAN DE FIN D'ANNÉE : 0 F</div>
+<div class="box" style="text-align:left">
+<b>📦 BILAN PAR PRODUIT</b><br>
+<span style="font-size:12px">Exemple : Mixeur = 3 ventes, Bénéfice 15000 F, Stock Final 7</span>
+<div id="bilanProduit">Aucun produit pour le moment</div>
+</div>
+<div class="box" id="bilanDetail" style="font-size:13px;text-align:left">Détail : -</div>
+<div style="text-align:center">
+<button onclick="partagerBilanWhatsApp()" style="background:#25D366;color:#fff">📱 PARTAGER BILAN SUR WHATSAPP</button>
+<button onclick="imprimerBilan()">🖨️ IMPRIMER BILAN EN PDF</button>
+<button onclick="imprimerBilanAvecGraphique()">🖨️📈 IMPRIMER BILAN + GRAPHIQUE</button>
+</div>
+</div>
+
+<div class="graphique-box" id="zoneGraphique">
+<h2 style="color:#B8860B;margin:5px">📈 GRAPHIQUE KKF - TON ARGENT EN DESSIN</h2>
+<p style="font-size:13px">🟢 Barre verte = Bénéfice &nbsp; 🔴 Barre rouge = Dette &nbsp; 🟡 Barre jaune = Total Ventes</p>
+<div>
+<button id="btnGraphJour" onclick="changerGraphique('jour')">📅 PAR JOUR</button>
+<button id="btnGraphSemaine" onclick="changerGraphique('semaine')">📆 PAR SEMAINE</button>
+<button id="btnGraphMois" onclick="changerGraphique('mois')">📆 PAR MOIS</button>
+<button id="btnGraphProduit" onclick="changerGraphique('produit')">📦 PAR PRODUIT</button>
+</div>
+<canvas id="graphique" width="700" height="320"></canvas>
+<p id="graphiqueTexte" style="font-size:13px;font-weight:bold">Ajoute une vente pour voir ton graphique.</p>
+<button onclick="partagerGraphiqueWhatsApp()" style="background:#25D366;color:#fff">📱 PARTAGER GRAPHIQUE</button>
+<button onclick="imprimerBilanAvecGraphique()">🖨️ IMPRIMER GRAPHIQUE</button>
+</div>
+
+<div class="gold">⚠️ Dette : Si un client ne paye pas, clique sur <button onclick="rappelerVrai()">📱 RAPPELER LE CLIENT SUR WHATSAPP</button> <span id="msgDette">Aucune dette pour le moment ✅</span></div>
 <div id="zoneRecu" class="recu">
-<b>🧾 <span data-i18n="recu_titre">REÇU OFFICIEL DE GARANTIE</span> - <span id="recuNomSociete">Nom de la Société</span></b><br>
-<span data-i18n="tel_societe">📞 Tél Société :</span> <span id="recuNumSociete">____________</span><br><br>
-<span data-i18n="client_label">Client :</span> <span id="recuClient">___________</span><br>
-<span data-i18n="produit_label">Produit :</span> <span id="recuProduit">___________</span><br>
-<span data-i18n="montant_label">Montant :</span> <span id="recuMontant">___________</span><br>
-<span data-i18n="pays_label">Pays :</span> <span id="recuPays">Côte d'Ivoire</span><br>
-<span data-i18n="date_achat">Date d'achat :</span> <span id="recuDate">__/__/____</span><br>
-<span data-i18n="heure_achat">Heure d'achat :</span> <span id="recuHeure">__:__</span><br><br>
+<b>🧾 REÇU OFFICIEL DE GARANTIE - <span id="recuNomSociete">Nom de la Société</span></b><br>
+📞 Tél Société : <span id="recuNumSociete">____________</span><br><br>
+Client : <span id="recuClient">___________</span><br>
+Produit : <span id="recuProduit">___________</span><br>
+Montant : <span id="recuMontant">___________</span><br>
+Pays : <span id="recuPays">Côte d'Ivoire</span><br>
+Date d'achat : <span id="recuDate">__/__/____</span><br>
+Heure d'achat : <span id="recuHeure">__:__</span><br><br>
 <div style="background:#fff8c5;padding:10px;border-radius:10px;border:1px solid gold">
-<b data-i18n="choisir_garantie">📅 LE VENDEUR CHOISIT LA GARANTIE :</b><br>
-<span style="font-size:12px" data-i18n="vendeur_explication">C'est toi le vendeur qui mets la date et la durée.</span><br><br>
-<span data-i18n="debut_garantie">Début de garantie (Calendrier du vendeur) :</span><br>
+<b>📅 LE VENDEUR CHOISIT LA GARANTIE :</b><br>
+<span style="font-size:12px">C'est toi le vendeur qui mets la date et la durée.</span><br><br>
+Début de garantie (Calendrier du vendeur) :<br>
 <input type="date" id="dateGarantie" onchange="majRecu()" style="border:1px solid gold"><br><br>
-<span data-i18n="duree_garantie">Durée de garantie choisie par le vendeur :</span><br>
+Durée de garantie choisie par le vendeur :<br>
 <select id="dureeGarantie" onchange="majRecu()" style="border:1px solid gold">
 <option value="14">2 Semaines</option>
 <option value="30" selected>1 Mois</option>
@@ -165,34 +228,41 @@ body.mode-nuit{background:#111;color:#fff}
 <option value="365">1 An</option>
 <option value="730">2 Ans</option>
 </select><br><br>
-<span data-i18n="fin_garantie">Garantie valable jusqu'à :</span> <b id="recuFinGarantie" style="color:green">__/__/____</b>
+Garantie valable jusqu'à : <b id="recuFinGarantie" style="color:green">__/__/____</b>
 </div><br>
-<span data-i18n="vendeur_confirme">Je soussigné vendeur, je confirme que le produit est vendu en bon état.</span><br><br>
-<span data-i18n="signature_vendeur">Signature Vendeur :</span> ___________________<br><br>
-<span data-i18n="merci">Merci de votre confiance,</span> <b id="recuMerciClient">___________</b> !<br>
-<span id="recuMerciSociete">Nom de la Société</span> - <span data-i18n="tel_label">Tél :</span> <span id="recuMerciNum">____________</span>
+Je soussigné vendeur, je confirme que le produit est vendu en bon état.<br><br>
+Signature Vendeur : ___________________<br><br>
+Merci de votre confiance, <b id="recuMerciClient">___________</b> !<br>
+<span id="recuMerciSociete">Nom de la Société</span> - Tél : <span id="recuMerciNum">____________</span>
 <br><br>
-<button onclick="window.print()" data-i18n="imprimer_pdf">🖨️ IMPRIMER EN PDF</button>
-<button onclick="partagerWhatsApp()" style="background:#25D366;color:#fff" data-i18n="partager_wa">📱 PARTAGER WHATSAPP</button>
-<button onclick="partagerAutre()" data-i18n="partager_autre">🔗 PARTAGER AUTRE</button>
+<button onclick="window.print()">🖨️ IMPRIMER EN PDF</button>
+<button onclick="partagerWhatsApp()" style="background:#25D366;color:#fff">📱 PARTAGER WHATSAPP</button>
+<button onclick="partagerAutre()">🔗 PARTAGER AUTRE</button>
 </div>
+
+<!-- POLITIQUE DE CONFIDENTIALITE POUR GOOGLE -->
+<div style="background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0;font-size:13px">
+<h3 style="color:#B8860B;text-align:center">🔒 Politique de Confidentialité - KKF BUSINESS</h3>
+<p><b>1.</b> KKF BUSINESS est créée par KONAN KOUAME FELIX. Tes données (ventes, clients, stock) restent dans ton téléphone. Nous ne les vendons pas, nous ne les partageons pas.</p>
+<p><b>2.</b> L'application fonctionne sans internet. Aucune donnée n'est envoyée à un serveur sans ton action.</p>
+<p><b>3.</b> Quand tu cliques sur "Partager sur WhatsApp", c'est toi qui choisis d'envoyer. Nous n'envoyons rien tout seul.</p>
+<p><b>4.</b> Pour supprimer tes données, efface les lignes du tableau ou efface les données de l'application dans les paramètres de ton téléphone.</p>
+<p><b>5.</b> Contact : via KKF BUSINESS.</p>
+</div>
+
 <p style="text-align:center;color:gold">© 2026 KONAN KOUAME FÉLIX (KKF) - Tous droits réservés - Fonctionne sans internet</p>
 </div>
 <script>
 const TRAD = {
-fr:{chargement:"Chargement de KKF BUSINESS...",sans_internet:"✅ Fonctionne sans internet",internationale:"⭐ Application Internationale",sous_titre:"KONAN KOUAME FÉLIX - 2026 - Application Sans Internet",nom_societe:"🏢 Nom de la Société :",num_societe:"📞 Numéro de la Société :",traduction:"Traduction :",mdp_label:"🔒 Mot de passe KKF :",entrer:"ENTRER",premium_desc:"Débloque tout : Ventes illimitées, Dette, Signature, Graphique, Cloud",paiement:"Paiement : Wave / Orange Money / MTN MoMo / Airtel Money",statut:"Statut : ESSAI GRATUIT - 5 ventes",pays_client:"🌍 Pays du Client :",ajouter_vente:"+ AJOUTER UNE VENTE",sauvegarder:"💾 SAUVEGARDER (Sans Internet)",parler:"🎤 PARLER À L'APP",th_produit:"Produit / Photo",th_client:"Client / Tel",th_achat:"Prix Achat",th_vente:"Prix Vente",th_benef:"Bénéfice",th_stock_init:"Stock Initial",th_entree:"Entrée",th_vendu:"Vendu",th_retour:"Retour ↩️",th_stock_final:"Stock Final",th_dette:"Dette ?",th_signature:"Signature",dette_label:"Dette : Si un client ne paye pas, clique sur",rappeler:"📱 RAPPELER LE CLIENT",aucune_dette:"Aucune dette pour le moment ✅",recu_titre:"REÇU OFFICIEL DE GARANTIE",tel_societe:"📞 Tél Société :",client_label:"Client :",produit_label:"Produit :",montant_label:"Montant :",pays_label:"Pays :",date_achat:"Date d'achat :",heure_achat:"Heure d'achat :",choisir_garantie:"📅 LE VENDEUR CHOISIT LA GARANTIE :",vendeur_explication:"C'est toi le vendeur qui mets la date et la durée.",debut_garantie:"Début de garantie (Calendrier du vendeur) :",duree_garantie:"Durée de garantie choisie par le vendeur :",fin_garantie:"Garantie valable jusqu'à :",vendeur_confirme:"Je soussigné vendeur, je confirme que le produit est vendu en bon état.",signature_vendeur:"Signature Vendeur :",merci:"Merci de votre confiance,",tel_label:"Tél :",imprimer_pdf:"🖨️ IMPRIMER EN PDF",partager_wa:"📱 PARTAGER WHATSAPP",partager_autre:"🔗 PARTAGER AUTRE"},
-en:{chargement:"Loading KKF BUSINESS...",sans_internet:"✅ Works without internet",internationale:"⭐ International Application",sous_titre:"KONAN KOUAME FELIX - 2026 - Application Without Internet",nom_societe:"🏢 Company Name:",num_societe:"📞 Company Number:",traduction:"Translation:",mdp_label:"🔒 KKF Password:",entrer:"ENTER",premium_desc:"Unlock everything: Unlimited sales, Debt, Signature, Chart, Cloud",paiement:"Payment: Wave / Orange Money / MTN MoMo / Airtel Money",statut:"Status: FREE TRIAL - 5 sales",pays_client:"🌍 Customer Country:",ajouter_vente:"+ ADD A SALE",sauvegarder:"💾 SAVE (No Internet)",parler:"🎤 TALK TO APP",th_produit:"Product / Photo",th_client:"Customer / Phone",th_achat:"Buy Price",th_vente:"Sell Price",th_benef:"Profit",th_stock_init:"Initial Stock",th_entree:"Entry",th_vendu:"Sold",th_retour:"Return ↩️",th_stock_final:"Final Stock",th_dette:"Debt ?",th_signature:"Signature",dette_label:"Debt: If a customer doesn't pay, click",rappeler:"📱 REMIND CUSTOMER",aucune_dette:"No debt at the moment ✅",recu_titre:"OFFICIAL WARRANTY RECEIPT",tel_societe:"📞 Company Tel:",client_label:"Customer:",produit_label:"Product:",montant_label:"Amount:",pays_label:"Country:",date_achat:"Purchase date:",heure_achat:"Purchase time:",choisir_garantie:"📅 THE SELLER CHOOSES THE WARRANTY:",vendeur_explication:"You the seller set the date and duration.",debut_garantie:"Warranty start (Seller calendar):",duree_garantie:"Warranty duration chosen by seller:",fin_garantie:"Warranty valid until:",vendeur_confirme:"I, the seller, confirm the product is sold in good condition.",signature_vendeur:"Seller Signature:",merci:"Thank you for your trust,",tel_label:"Tel:",imprimer_pdf:"🖨️ PRINT AS PDF",partager_wa:"📱 SHARE WHATSAPP",partager_autre:"🔗 SHARE OTHER"},
-es:{chargement:"Cargando KKF BUSINESS...",sans_internet:"✅ Funciona sin internet",internationale:"⭐ Aplicación Internacional",sous_titre:"KONAN KOUAME FELIX - 2026 - Aplicación Sin Internet",nom_societe:"🏢 Nombre de la Empresa:",num_societe:"📞 Número de la Empresa:",traduction:"Traducción:",mdp_label:"🔒 Contraseña KKF:",entrer:"ENTRAR",premium_desc:"Desbloquea todo: Ventas ilimitadas, Deuda, Firma, Gráfico, Nube",paiement:"Pago: Wave / Orange Money / MTN MoMo / Airtel Money",statut:"Estado: PRUEBA GRATIS - 5 ventas",pays_client:"🌍 País del Cliente:",ajouter_vente:"+ AÑADIR UNA VENTA",sauvegarder:"💾 GUARDAR (Sin Internet)",parler:"🎤 HABLAR CON LA APP",th_produit:"Producto / Foto",th_client:"Cliente / Tel",th_achat:"Precio Compra",th_vente:"Precio Venta",th_benef:"Beneficio",th_stock_init:"Stock Inicial",th_entree:"Entrada",th_vendu:"Vendido",th_retour:"Devolución ↩️",th_stock_final:"Stock Final",th_dette:"¿Deuda?",th_signature:"Firma",dette_label:"Deuda: Si un cliente no paga, haz clic en",rappeler:"📱 RECORDAR AL CLIENTE",aucune_dette:"Sin deuda por el momento ✅",recu_titre:"RECIBO OFICIAL DE GARANTÍA",tel_societe:"📞 Tel Empresa:",client_label:"Cliente:",produit_label:"Producto:",montant_label:"Monto:",pays_label:"País:",date_achat:"Fecha de compra:",heure_achat:"Hora de compra:",choisir_garantie:"📅 EL VENDEDOR ELIGE LA GARANTÍA:",vendeur_explication:"Eres tú el vendedor quien pone la fecha y la duración.",debut_garantie:"Inicio de garantía (Calendario del vendedor):",duree_garantie:"Duración de garantía elegida por el vendedor:",fin_garantie:"Garantía válida hasta:",vendeur_confirme:"Yo, el vendedor, confirmo que el producto se vende en buen estado.",signature_vendeur:"Firma del Vendedor:",merci:"Gracias por su confianza,",tel_label:"Tel:",imprimer_pdf:"🖨️ IMPRIMIR EN PDF",partager_wa:"📱 COMPARTIR WHATSAPP",partager_autre:"🔗 COMPARTIR OTRO"},
-ar:{chargement:"جارٍ تحميل KKF BUSINESS...",sans_internet:"✅ يعمل بدون انترنت",internationale:"⭐ تطبيق دولي",sous_titre:"كونان كوامي فيليكس - 2026 - تطبيق بدون انترنت",nom_societe:"🏢 اسم الشركة:",num_societe:"📞 رقم الشركة:",traduction:"الترجمة:",mdp_label:"🔒 كلمة سر KKF:",entrer:"دخول",premium_desc:"افتح الكل: مبيعات غير محدودة، ديون، توقيع، رسم بياني، سحابة",paiement:"الدفع: Wave / Orange Money / MTN MoMo / Airtel Money",statut:"الحالة: تجربة مجانية - 5 مبيعات",pays_client:"🌍 بلد الزبون:",ajouter_vente:"+ إضافة بيع",sauvegarder:"💾 حفظ (بدون انترنت)",parler:"🎤 تكلم مع التطبيق",th_produit:"المنتج / صورة",th_client:"الزبون / هاتف",th_achat:"سعر الشراء",th_vente:"سعر البيع",th_benef:"الربح",th_stock_init:"المخزون الأولي",th_entree:"دخول",th_vendu:"تم البيع",th_retour:"إرجاع ↩️",th_stock_final:"المخزون النهائي",th_dette:"دين ؟",th_signature:"توقيع",dette_label:"الدين: إذا لم يدفع الزبون، اضغط على",rappeler:"📱 تذكير الزبون",aucune_dette:"لا يوجد دين حاليا ✅",recu_titre:"إيصال الضمان الرسمي",tel_societe:"📞 هاتف الشركة:",client_label:"الزبون:",produit_label:"المنتج:",montant_label:"المبلغ:",pays_label:"البلد:",date_achat:"تاريخ الشراء:",heure_achat:"وقت الشراء:",choisir_garantie:"📅 البائع يختار الضمان:",vendeur_explication:"أنت البائع من يضع التاريخ والمدة.",debut_garantie:"بداية الضمان (تقويم البائع):",duree_garantie:"مدة الضمان التي اختارها البائع:",fin_garantie:"الضمان صالح حتى:",vendeur_confirme:"أنا البائع، أؤكد أن المنتج بيع بحالة جيدة.",signature_vendeur:"توقيع البائع:",merci:"شكرا لثقتكم,",tel_label:"هاتف:",imprimer_pdf:"🖨️ طباعة PDF",partager_wa:"📱 مشاركة واتساب",partager_autre:"🔗 مشاركة أخرى"},
-pt:{chargement:"Carregando KKF BUSINESS...",sans_internet:"✅ Funciona sem internet",internationale:"⭐ Aplicação Internacional",sous_titre:"KONAN KOUAME FELIX - 2026 - Aplicação Sem Internet",nom_societe:"🏢 Nome da Empresa:",num_societe:"📞 Número da Empresa:",traduction:"Tradução:",mdp_label:"🔒 Senha KKF:",entrer:"ENTRAR",premium_desc:"Desbloqueia tudo: Vendas ilimitadas, Dívida, Assinatura, Gráfico, Nuvem",paiement:"Pagamento: Wave / Orange Money / MTN MoMo / Airtel Money",statut:"Status: TESTE GRÁTIS - 5 vendas",pays_client:"🌍 País do Cliente:",ajouter_vente:"+ ADICIONAR UMA VENDA",sauvegarder:"💾 SALVAR (Sem Internet)",parler:"🎤 FALAR COM O APP",th_produit:"Produto / Foto",th_client:"Cliente / Tel",th_achat:"Preço Compra",th_vente:"Preço Venda",th_benef:"Lucro",th_stock_init:"Estoque Inicial",th_entree:"Entrada",th_vendu:"Vendido",th_retour:"Devolução ↩️",th_stock_final:"Estoque Final",th_dette:"Dívida ?",th_signature:"Assinatura",dette_label:"Dívida: Se um cliente não pagar, clique em",rappeler:"📱 LEMBRAR CLIENTE",aucune_dette:"Sem dívida no momento ✅",recu_titre:"RECIBO OFICIAL DE GARANTIA",tel_societe:"📞 Tel Empresa:",client_label:"Cliente:",produit_label:"Produto:",montant_label:"Valor:",pays_label:"País:",date_achat:"Data da compra:",heure_achat:"Hora da compra:",choisir_garantie:"📅 O VENDEDOR ESCOLHE A GARANTIA:",vendeur_explication:"É você o vendedor que coloca a data e a duração.",debut_garantie:"Início da garantia (Calendário do vendedor):",duree_garantie:"Duração da garantia escolhida pelo vendedor:",fin_garantie:"Garantia válida até:",vendeur_confirme:"Eu, vendedor, confirmo que o produto foi vendido em bom estado.",signature_vendeur:"Assinatura do Vendedor:",merci:"Obrigado pela sua confiança,",tel_label:"Tel:",imprimer_pdf:"🖨️ IMPRIMIR EM PDF",partager_wa:"📱 COMPARTILHAR WHATSAPP",partager_autre:"🔗 COMPARTILHAR OUTRO"}
+fr:{chargement:"Chargement de KKF BUSINESS...",sans_internet:"✅ Fonctionne sans internet",internationale:"⭐ Application Internationale"},
+en:{chargement:"Loading KKF BUSINESS...",sans_internet:"✅ Works without internet",internationale:"⭐ International Application"},
+es:{chargement:"Cargando KKF BUSINESS...",sans_internet:"✅ Funciona sin internet",internationale:"⭐ Aplicación Internacional"},
+ar:{chargement:"جارٍ تحميل KKF BUSINESS...",sans_internet:"✅ يعمل بدون انترنت",internationale:"⭐ تطبيق دولي"},
+pt:{chargement:"Carregando KKF BUSINESS...",sans_internet:"✅ Funciona sem internet",internationale:"⭐ Aplicação Internacional"}
 };
 function traduire(){
   let l=document.getElementById('langue').value;
   let d=TRAD[l]||TRAD.fr;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    let k=el.getAttribute('data-i18n');
-    if(d[k]) el.innerText=d[k];
-  });
   let sel=document.getElementById('dureeGarantie');
   if(l=='en'){sel.options[0].text="2 Weeks";sel.options[1].text="1 Month";sel.options[2].text="3 Months";sel.options[3].text="6 Months";sel.options[4].text="1 Year";sel.options[5].text="2 Years";}
   else if(l=='es'){sel.options[0].text="2 Semanas";sel.options[1].text="1 Mes";sel.options[2].text="3 Meses";sel.options[3].text="6 Meses";sel.options[4].text="1 Año";sel.options[5].text="2 Años";}
@@ -200,8 +270,10 @@ function traduire(){
   else {sel.options[0].text="2 Semaines";sel.options[1].text="1 Mois";sel.options[2].text="3 Mois";sel.options[3].text="6 Mois";sel.options[4].text="1 An";sel.options[5].text="2 Ans";}
   if(l=='ar') document.body.dir='rtl'; else document.body.dir='ltr';
 }
-setTimeout(()=>{document.getElementById('splash').style.display='none';document.getElementById('app').style.display='block';},3000);
-function entrer(){let m=document.getElementById('mdp').value; if(m=="2026"||m==""){document.getElementById('msgMdp').innerText=" ✅ Bienvenue Félix !"; alert("Bienvenue Félix, KKF BUSINESS ouvert !");}else{document.getElementById('msgMdp').innerText=" ❌ Faux"; alert("Mot de passe faux, essaie 2026");}}
+function entrerDansApp(){
+  document.getElementById('splash').style.display='none';
+  document.getElementById('app').style.display='block';
+}
 function changerPays(){let v=document.getElementById('pays').value.split('|');document.getElementById('infoPays').innerText="Pays : "+v[2]+" | Indicatif : "+v[0]+" | Monnaie : "+v[1];document.getElementById('ind').innerText=v[0];document.getElementById('recuPays').innerText=v[2];majRecu();}
 function majSociete(){
   let nom=document.getElementById('nomSociete').value || "Nom de la Société";
@@ -231,27 +303,253 @@ function majRecu(){
     if(pv && pv.value && pv.value!="0") document.getElementById('recuMontant').innerText=pv.value+" - "+document.getElementById('pays').value.split('|')[1];
   });
 }
-function payer(f){document.getElementById('statutPremium').innerText="PREMIUM ACTIVÉ : "+f+" ✅ Merci Félix !"; alert("KKF PREMIUM : Tu as choisi "+f+". Paye avec Wave / Orange Money / MTN MoMo pour débloquer tout !");}
-function rappeler(){alert("KKF BUSINESS : Message envoyé au client : Bonjour, tu me dois encore de l argent, merci de payer. - KKF");}
-function parler(){alert("🎤 KKF IA : Bonjour Félix, dis-moi : Ajoute une vente, combien j ai gagné aujourd hui ? Je t écoute...");}
+// VRAI RAPPEL : ouvre WhatsApp avec le vrai message, pas un faux "envoyé"
+function rappelerVrai(){
+  let detteTxt=document.getElementById('msgDette').innerText;
+  let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";
+  let txt=encodeURIComponent("Bonjour, c'est "+nom+". Tu me dois encore de l'argent pour ta commande. Merci de payer. - KKF BUSINESS. "+detteTxt);
+  window.open("https://wa.me/?text="+txt,"_blank");
+}
+function dateAujourdhuiISO(){ let d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0'); }
+function voirAujourdhui(){ document.getElementById('filtreDate').value=dateAujourdhuiISO(); calcul(); }
+function voirCetteSemaine(){ document.getElementById('filtreDate').value=dateAujourdhuiISO(); calcul(); alert("Bilan de cette semaine affiché en bas 👇"); }
+function lundiDeLaSemaine(dateStr){
+  let d=new Date(dateStr+"T12:00:00");
+  let jour=d.getDay();
+  let diff = jour===0 ? -6 : 1-jour;
+  d.setDate(d.getDate()+diff);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');
+}
+function dimancheDeLaSemaine(dateStr){
+  let lundi=lundiDeLaSemaine(dateStr);
+  let d=new Date(lundi+"T12:00:00"); d.setDate(d.getDate()+6);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');
+}
+function imprimerBilan(){
+  let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";
+  let tel=document.getElementById('recuNumSociete')?document.getElementById('recuNumSociete').innerText:"";
+  let now=new Date();
+  let dateHeure=now.toLocaleDateString('fr-FR')+" à "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  let bilanHTML=document.getElementById('zoneBilan').innerHTML;
+  let div=document.createElement('div'); div.innerHTML=bilanHTML;
+  div.querySelectorAll('button,input,select').forEach(e=>e.remove());
+  let w=window.open('','_blank');
+  w.document.write('<html><head><meta charset="UTF-8"><title>BILAN KKF</title><style>body{font-family:Arial;background:#fff;color:#000;padding:20px} .box{background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin:8px 0} h1,h2{color:#B8860B;text-align:center} .entete{text-align:center;border:2px solid gold;border-radius:12px;padding:12px;margin-bottom:12px} .sign{margin-top:30px;display:flex;justify-content:space-between} </style></head><body>');
+  w.document.write('<div class="entete"><h1>👑 KKF BUSINESS - BILAN OFFICIEL</h1><b>'+nom+'</b><br>Tel : '+tel+'<br>Imprimé le : '+dateHeure+'<br>Par : KONAN KOUAME FELIX</div>');
+  w.document.write('<div>'+div.innerHTML+'</div>');
+  w.document.write('<div style="background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin-top:10px"><b>Bilan Total :</b> '+document.getElementById('bilan').innerText+'</div>');
+  w.document.write('<div class="sign"><span>Signature Vendeur : ___________________</span><span>Date : '+now.toLocaleDateString('fr-FR')+'</span></div>');
+  w.document.write('<p style="text-align:center">© 2026 KONAN KOUAME FELIX (KKF)</p>');
+  w.document.write('</body></html>');
+  w.document.close();
+  setTimeout(()=>{ w.print(); }, 500);
+}
+function imprimerBilanAvecGraphique(){
+  let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";
+  let tel=document.getElementById('recuNumSociete')?document.getElementById('recuNumSociete').innerText:"";
+  let now=new Date();
+  let dateHeure=now.toLocaleDateString('fr-FR')+" à "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  let bilanHTML=document.getElementById('zoneBilan').innerHTML;
+  let div=document.createElement('div'); div.innerHTML=bilanHTML;
+  div.querySelectorAll('button,input,select').forEach(e=>e.remove());
+  let imgGraph="";
+  try{ imgGraph=document.getElementById('graphique').toDataURL("image/png"); }catch(e){}
+  let graphTexte=document.getElementById('graphiqueTexte')?document.getElementById('graphiqueTexte').innerText:"";
+  let w=window.open('','_blank');
+  w.document.write('<html><head><meta charset="UTF-8"><title>BILAN + GRAPHIQUE KKF</title><style>body{font-family:Arial;background:#fff;color:#000;padding:20px} .box{background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin:8px 0} h1,h2{color:#B8860B;text-align:center} .entete{text-align:center;border:2px solid gold;border-radius:12px;padding:12px;margin-bottom:12px} img{width:100%;max-width:650px;border:2px solid gold;border-radius:12px} .sign{margin-top:30px;display:flex;justify-content:space-between} </style></head><body>');
+  w.document.write('<div class="entete"><h1>👑 KKF BUSINESS - BILAN + GRAPHIQUE</h1><b>'+nom+'</b><br>Tel : '+tel+'<br>Imprimé le : '+dateHeure+'<br>Par : KONAN KOUAME FELIX</div>');
+  w.document.write('<div>'+div.innerHTML+'</div>');
+  w.document.write('<h2>📈 GRAPHIQUE KKF</h2><p>🟡 Vente &nbsp; 🟢 Bénéfice &nbsp; 🔴 Dette</p>');
+  if(imgGraph) w.document.write('<img src="'+imgGraph+'">');
+  w.document.write('<p><b>'+graphTexte+'</b></p>');
+  w.document.write('<div style="background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin-top:10px"><b>Bilan Total :</b> '+document.getElementById('bilan').innerText+'</div>');
+  w.document.write('<div class="sign"><span>Signature Vendeur : ___________________</span><span>Date : '+now.toLocaleDateString('fr-FR')+'</span></div>');
+  w.document.write('<p style="text-align:center">© 2026 KONAN KOUAME FELIX (KKF)</p>');
+  w.document.write('</body></html>');
+  w.document.close();
+  setTimeout(()=>{ w.print(); }, 500);
+}
+let typeGraphique='jour';
+function changerGraphique(type){
+  typeGraphique=type;
+  ['jour','semaine','mois','produit'].forEach(t=>{
+    let b=document.getElementById('btnGraph'+t.charAt(0).toUpperCase()+t.slice(1));
+    if(b) b.classList.toggle('actif', t===type);
+  });
+  calcul();
+}
+function dessinerGraphique(donnees, monnaie){
+  let canvas=document.getElementById('graphique');
+  if(!canvas) return;
+  let ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  let txt=document.getElementById('graphiqueTexte');
+  if(!donnees || donnees.length===0){
+    ctx.fillStyle="#000"; ctx.font="bold 16px Arial"; ctx.textAlign="center";
+    ctx.fillText("Ajoute une vente pour voir ton graphique 📈", 350, 160);
+    if(txt) txt.innerText="Aucune vente pour le moment.";
+    return;
+  }
+  let max=0;
+  donnees.forEach(d=>{ max=Math.max(max, d.vente, d.ben, d.dette); });
+  if(max===0) max=1;
+  let margeBas=55, margeHaut=30, margeGauche=10;
+  let zoneH=canvas.height-margeBas-margeHaut;
+  let largeurGroupe=(canvas.width-margeGauche*2)/donnees.length;
+  let largeurBarre=Math.max(8, Math.min(28, (largeurGroupe-12)/3));
+  ctx.strokeStyle="#000"; ctx.beginPath(); ctx.moveTo(10, canvas.height-margeBas); ctx.lineTo(canvas.width-10, canvas.height-margeBas); ctx.stroke();
+  donnees.forEach((d,i)=>{
+    let x0=margeGauche + i*largeurGroupe + 6;
+    let yBase=canvas.height-margeBas;
+    let barres=[{v:d.vente,c:"#FFC107"},{v:d.ben,c:"#2E7D32"},{v:d.dette,c:"#D32F2F"}];
+    barres.forEach((b,bi)=>{
+      let h=(b.v/max)*zoneH;
+      let x=x0+bi*(largeurBarre+2);
+      ctx.fillStyle=b.c;
+      ctx.fillRect(x, yBase-h, largeurBarre, h);
+      if(b.v>0){
+        ctx.fillStyle="#000"; ctx.font="bold 11px Arial"; ctx.textAlign="center";
+        ctx.fillText(b.v, x+largeurBarre/2, yBase-h-4);
+      }
+    });
+    ctx.fillStyle="#000"; ctx.font="bold 11px Arial"; ctx.textAlign="center";
+    let label=d.label.length>12 ? d.label.substring(0,12) : d.label;
+    ctx.fillText(label, x0+largeurGroupe/2-6, canvas.height-35);
+    ctx.font="10px Arial"; ctx.fillStyle="#555";
+    ctx.fillText("B:"+d.ben, x0+largeurGroupe/2-6, canvas.height-18);
+  });
+  if(txt){
+    let totalBen=donnees.reduce((s,d)=>s+d.ben,0);
+    txt.innerText="Total Bénéfice sur ce graphique : "+totalBen+" "+monnaie+" ✅ | 🟡 Vente  🟢 Bénéfice  🔴 Dette";
+  }
+}
+function partagerGraphiqueWhatsApp(){
+  let canvas=document.getElementById('graphique');
+  try{
+    let url=canvas.toDataURL("image/png");
+    let a=document.createElement('a'); a.href=url; a.download="graphique-KKF.png"; a.click();
+    alert("Graphique téléchargé en photo 📸 ! Maintenant envoie la photo sur WhatsApp.");
+  }catch(e){ alert("Prends une capture d'écran du graphique et envoie-la sur WhatsApp 📸"); }
+}
 function ajouterLigne(){
 let tr=document.createElement('tr');
-tr.innerHTML=`<td><input placeholder="Ex: Mixeur" oninput="majRecu()"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro" oninput="majRecu()"></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1">Retourné ↩️ Cassé</option><option value="1">Retourné ↩️ Ne marche pas</option><option value="1">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td><button onclick="this.innerText='Signé ✅ KKF';alert('Vendeur KKF a signé ✅')">✍️ Signer</button></td>`;
+let today=dateAujourdhuiISO();
+tr.innerHTML=`<td><input class="nomProduit" placeholder="Ex: Mixeur" oninput="majRecu();calcul()"><br><input type="date" class="dateOp" value="${today}" onchange="calcul()" style="font-size:12px"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro" oninput="majRecu()"></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1">Retourné ↩️ Cassé</option><option value="1">Retourné ↩️ Ne marche pas</option><option value="1">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td><button onclick="this.innerText='Signé ✅ KKF';alert('Vendeur KKF a signé ✅')">✍️ Signer</button></td>`;
 document.getElementById('tableau').appendChild(tr);calcul();majRecu();
 }
 function calcul(){
-let totBen=0, totDette=0, totStock=0, nb=0, totRet=0;
+let totBen=0, totDette=0, nb=0, totRet=0;
+let monnaie=document.getElementById('pays').value.split('|')[1] || "F";
+let filtre=document.getElementById('filtreDate') ? document.getElementById('filtreDate').value : dateAujourdhuiISO();
+if(!filtre) filtre=dateAujourdhuiISO();
+let moisFiltre=filtre.substring(0,7);
+let anneeFiltre=filtre.substring(0,4);
+let lundi=lundiDeLaSemaine(filtre);
+let dimanche=dimancheDeLaSemaine(filtre);
+let bJourBen=0,bJourVente=0,bJourNb=0,bJourDette=0;
+let bSemBen=0,bSemVente=0,bSemNb=0,bSemDette=0;
+let bMoisBen=0,bMoisVente=0,bMoisNb=0,bMoisDette=0;
+let bAnneeBen=0,bAnneeVente=0,bAnneeNb=0,bAnneeDette=0;
+let parProduit={};
+let listeProduits=new Set();
+let graphJour={}, graphSemaine={}, graphMois={}, graphProduit={};
+let stockParProduit={};
+let stockSansNom=0;
+let alertes=[];
 document.querySelectorAll('#tableau tr').forEach(tr=>{
 let pa=+tr.querySelector('.pa').value||0; let pv=+tr.querySelector('.pv').value||0;
 let ben=pv-pa; tr.querySelector('.ben').innerText=ben;
-let ini=+tr.querySelector('.ini').value||0; let ent=+tr.querySelector('.ent').value||0; let ven=+tr.querySelector('.ven').value||0; let ret=+tr.querySelector('.ret').value||0;
-let fin=ini+ent-ven+ret; tr.querySelector('.fin').innerText=fin+(fin==0?' ÉPUISÉ !':fin<=2?' Bientôt fini !':'');
+let iniInput=+tr.querySelector('.ini').value||0; let ent=+tr.querySelector('.ent').value||0; let ven=+tr.querySelector('.ven').value||0; let ret=+tr.querySelector('.ret').value||0;
+let nomEl=tr.querySelector('.nomProduit');
+let nomProd=nomEl && nomEl.value ? nomEl.value.trim() : "";
+let fin=0;
+if(nomProd){
+  let stockAvant = (nomProd in stockParProduit) ? stockParProduit[nomProd] : iniInput;
+  fin = stockAvant + ent - ven + ret;
+  stockParProduit[nomProd]=fin;
+} else {
+  fin = iniInput + ent - ven + ret;
+  stockSansNom+=fin;
+}
+let txtFin=fin+"";
+if(fin==0) txtFin+=" ÉPUISÉ !";
+else if(fin<0) txtFin+=" ⚠️ MANQUE !";
+else if(fin<=2) txtFin+=" Bientôt fini !";
+tr.querySelector('.fin').innerText=txtFin;
+if(fin<=2 && nomProd) alertes.push(nomProd+" : il reste "+fin+" !");
 let dette=tr.querySelector('.dette').value=="1" ? pv : 0;
-totBen+=ben; totStock+=fin; totDette+=dette; totRet+=ret; nb++;
+let dateOpEl=tr.querySelector('.dateOp');
+let dateOp=dateOpEl && dateOpEl.value ? dateOpEl.value : dateAujourdhuiISO();
+if(nomProd) listeProduits.add(nomProd);
+totBen+=ben; totDette+=dette; totRet+=ret; nb++;
+if(nomProd){
+  if(!parProduit[nomProd]) parProduit[nomProd]={nb:0,vente:0,ben:0,dette:0,stock:0};
+  parProduit[nomProd].nb++; parProduit[nomProd].vente+=pv; parProduit[nomProd].ben+=ben; parProduit[nomProd].dette+=dette;
+  parProduit[nomProd].stock=fin;
+  if(!graphProduit[nomProd]) graphProduit[nomProd]={vente:0,ben:0,dette:0};
+  graphProduit[nomProd].vente+=pv; graphProduit[nomProd].ben+=ben; graphProduit[nomProd].dette+=dette;
+}
+if(!graphJour[dateOp]) graphJour[dateOp]={vente:0,ben:0,dette:0};
+graphJour[dateOp].vente+=pv; graphJour[dateOp].ben+=ben; graphJour[dateOp].dette+=dette;
+let cleSem=lundiDeLaSemaine(dateOp);
+if(!graphSemaine[cleSem]) graphSemaine[cleSem]={vente:0,ben:0,dette:0};
+graphSemaine[cleSem].vente+=pv; graphSemaine[cleSem].ben+=ben; graphSemaine[cleSem].dette+=dette;
+let cleMois=dateOp.substring(0,7);
+if(!graphMois[cleMois]) graphMois[cleMois]={vente:0,ben:0,dette:0};
+graphMois[cleMois].vente+=pv; graphMois[cleMois].ben+=ben; graphMois[cleMois].dette+=dette;
+if(dateOp===filtre){ bJourBen+=ben; bJourVente+=pv; bJourNb++; bJourDette+=dette; }
+if(dateOp>=lundi && dateOp<=dimanche){ bSemBen+=ben; bSemVente+=pv; bSemNb++; bSemDette+=dette; }
+if(dateOp.substring(0,7)===moisFiltre){ bMoisBen+=ben; bMoisVente+=pv; bMoisNb++; bMoisDette+=dette; }
+if(dateOp.substring(0,4)===anneeFiltre){ bAnneeBen+=ben; bAnneeVente+=pv; bAnneeNb++; bAnneeDette+=dette; }
 });
-document.getElementById('bilan').innerText="Bilan KKF : Ventes : "+nb+" | Bénéfice Total : "+totBen+" F | Dette Totale : "+totDette+" F | Stock Final Total : "+totStock+" | Retours : "+totRet;
+let totStock=stockSansNom;
+Object.keys(stockParProduit).forEach(k=>{ totStock+=stockParProduit[k]; });
+let selProd=document.getElementById('filtreProduit');
+let choixAvant=selProd ? selProd.value : "TOUS";
+if(selProd){
+  selProd.innerHTML='<option value="TOUS">TOUS LES PRODUITS</option>';
+  listeProduits.forEach(p=>{ let o=document.createElement('option'); o.value=p; o.text=p; selProd.appendChild(o); });
+  selProd.value=choixAvant;
+}
+document.getElementById('bilan').innerText="Bilan KKF : Ventes : "+nb+" | Bénéfice Total : "+totBen+" F | Dette Totale : "+totDette+" F | Stock Final Total (vrai) : "+totStock+" | Retours : "+totRet;
 document.getElementById('msgDette').innerText=totDette>0 ? "⚠️ On te doit "+totDette+" F ! Clique RAPPELER." : "Aucune dette pour le moment ✅";
+let alerteDiv=document.getElementById('alerteStock');
+if(alerteDiv){
+  if(alertes.length>0){ alerteDiv.style.display='block'; alerteDiv.innerText="⚠️ ALERTE STOCK : "+alertes.join(" | ")+" - Pense à acheter de nouveau !"; }
+  else { alerteDiv.style.display='none'; }
+}
+if(document.getElementById('bilanJour')) document.getElementById('bilanJour').innerHTML="📅 <b>BILAN DU JOUR - "+filtre+"</b><br>Ventes : "+bJourNb+" | Total Ventes : "+bJourVente+" "+monnaie+" | Bénéfice : <b>"+bJourBen+" "+monnaie+"</b> | Dette : "+bJourDette+" "+monnaie;
+if(document.getElementById('bilanSemaine')) document.getElementById('bilanSemaine').innerHTML="📆 <b>BILAN DE LA SEMAINE - Lundi "+lundi+" au Dimanche "+dimanche+"</b><br>Ventes : "+bSemNb+" | Total Ventes : "+bSemVente+" "+monnaie+" | Bénéfice : <b>"+bSemBen+" "+monnaie+"</b> | Dette : "+bSemDette+" "+monnaie;
+if(document.getElementById('bilanMois')) document.getElementById('bilanMois').innerHTML="📆 <b>BILAN DU MOIS - "+moisFiltre+"</b><br>Ventes : "+bMoisNb+" | Total Ventes : "+bMoisVente+" "+monnaie+" | Bénéfice : <b>"+bMoisBen+" "+monnaie+"</b> | Dette : "+bMoisDette+" "+monnaie;
+if(document.getElementById('bilanAnnee')) document.getElementById('bilanAnnee').innerHTML="📅 <b>BILAN DE FIN D'ANNÉE - "+anneeFiltre+"</b><br>Ventes : "+bAnneeNb+" | Total Ventes : "+bAnneeVente+" "+monnaie+" | Bénéfice : <b>"+bAnneeBen+" "+monnaie+"</b> | Dette : "+bAnneeDette+" "+monnaie;
+let divProd=document.getElementById('bilanProduit');
+if(divProd){
+  let keys=Object.keys(parProduit);
+  if(keys.length===0) divProd.innerHTML="Aucun produit pour le moment - Écris le nom du produit en haut de chaque ligne.";
+  else {
+    let html="";
+    keys.sort((a,b)=>parProduit[b].ben-parProduit[a].ben);
+    keys.forEach(k=>{
+      if(choixAvant!=="TOUS" && k!==choixAvant) return;
+      let p=parProduit[k];
+      html+='<div class="bilan-produit-ligne">📦 <b>'+k+'</b> — Ventes : '+p.nb+' | Total : '+p.vente+' '+monnaie+' | <b>Bénéfice : '+p.ben+' '+monnaie+'</b> | Dette : '+p.dette+' '+monnaie+' | <b>Stock Final : '+p.stock+'</b></div>';
+    });
+    if(!html) html="Aucune vente pour ce produit.";
+    divProd.innerHTML=html;
+  }
+}
+if(document.getElementById('bilanDetail')) document.getElementById('bilanDetail').innerHTML="Détail automatique : Stock Final = Stock d'avant + Entrée - Vendu + Retour. Change Entrée / Vendu / Retour, le Stock Final change tout seul. ✅ Semaine = Lundi au Dimanche.";
+let donneesGraph=[];
+if(typeGraphique==='jour'){ donneesGraph=Object.keys(graphJour).sort().map(k=>({label:k.substring(5), vente:graphJour[k].vente, ben:graphJour[k].ben, dette:graphJour[k].dette})); }
+else if(typeGraphique==='semaine'){ donneesGraph=Object.keys(graphSemaine).sort().map(k=>({label:"Sem. "+k.substring(5), vente:graphSemaine[k].vente, ben:graphSemaine[k].ben, dette:graphSemaine[k].dette})); }
+else if(typeGraphique==='mois'){ donneesGraph=Object.keys(graphMois).sort().map(k=>({label:k, vente:graphMois[k].vente, ben:graphMois[k].ben, dette:graphMois[k].dette})); }
+else if(typeGraphique==='produit'){ donneesGraph=Object.keys(graphProduit).sort((a,b)=>graphProduit[b].ben-graphProduit[a].ben).map(k=>({label:k, vente:graphProduit[k].vente, ben:graphProduit[k].ben, dette:graphProduit[k].dette})); }
+dessinerGraphique(donneesGraph, monnaie);
 majRecu();
+}
+function partagerBilanWhatsApp(){
+  let txt="BILAN KKF BUSINESS - "+(document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF")+"%0A"+document.getElementById('bilanJour').innerText+"%0A"+document.getElementById('bilanSemaine').innerText+"%0A"+document.getElementById('bilanMois').innerText+"%0A"+document.getElementById('bilanAnnee').innerText+"%0A"+document.getElementById('bilanProduit').innerText;
+  window.open("https://wa.me/?text="+txt,"_blank");
 }
 function sauvegarder(){try{localStorage.setItem('kkf',document.getElementById('tableau').innerHTML);alert("Sauvegardé dans ton téléphone, même sans internet ✅");}catch(e){alert("Sauvegardé ✅");}}
 function texteRecu(){
@@ -287,6 +585,8 @@ else modeAuto();
 setInterval(modeAuto,3600000);
 ajouterLigne();ajouterLigne();ajouterLigne();majRecu();
 document.getElementById('dateGarantie').valueAsDate=new Date();
+if(document.getElementById('filtreDate')) document.getElementById('filtreDate').value=dateAujourdhuiISO();
+calcul();
 </script>
 <div style="text-align:center; background:white; padding:20px; border-radius:20px; margin:20px; border:3px solid gold">
 <h3 style="color:#B8860B">📱 SCANNEZ-MOI !</h3>
