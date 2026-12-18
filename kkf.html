@@ -159,11 +159,11 @@ body.mode-nuit{background:#111;color:#fff}
 <div style="text-align:center">
 <button onclick="ajouterLigne()">+ AJOUTER UNE VENTE</button>
 <button onclick="sauvegarder()">💾 SAUVEGARDER (Sans Internet)</button>
-<!-- === AJOUT SEULEMENT : BOUTON EXCEL === -->
 <button onclick="exporterExcel()" class="btn-excel">📗 EXPORTER VERS EXCEL</button>
 </div>
 <div style="background:#fff;color:#000;padding:8px;border-radius:10px;margin:8px 0;font-size:13px;text-align:center">
 <b>📦 STOCK FINAL AUTOMATIQUE :</b> Stock Final = Stock d'avant + Entrée - Vendu + Retour. Ne touche pas au Stock Final, il se calcule tout seul à chaque opération ✅
+<br><span id="infoSauvegardeAuto" style="font-size:12px;color:#2E7D32">✅ Sauvegarde automatique activée - tout reste même si tu fermes</span>
 </div>
 <div style="overflow-x:auto">
 <table>
@@ -183,7 +183,6 @@ body.mode-nuit{background:#111;color:#fff}
 Filtre : <select id="filtreJournal" onchange="afficherJournal()" style="border:1px solid gold;width:180px"><option value="TOUS">TOUTES LES OPÉRATIONS</option><option value="ENTREE">ENTRÉES seulement</option><option value="VENTE">VENTES seulement</option><option value="RETOUR">RETOURS seulement</option><option value="DETTE">DETTES seulement</option></select>
 <button onclick="partagerJournalWhatsApp()" style="background:#25D366;color:#fff">📱 PARTAGER JOURNAL</button>
 <button onclick="effacerJournal()">🗑️ EFFACER JOURNAL</button>
-<!-- === AJOUT SEULEMENT : EXCEL JOURNAL === -->
 <button onclick="exporterJournalExcel()" class="btn-excel">📗 JOURNAL EN EXCEL</button>
 </div>
 <div id="listeJournal" style="margin-top:10px">Aucune opération pour le moment.</div>
@@ -214,7 +213,6 @@ Filtre Produit : <select id="filtreProduit" onchange="calcul()" style="border:1p
 <button onclick="partagerBilanWhatsApp()" style="background:#25D366;color:#fff">📱 PARTAGER BILAN SUR WHATSAPP</button>
 <button onclick="imprimerBilan()">🖨️ IMPRIMER BILAN EN PDF</button>
 <button onclick="imprimerBilanAvecGraphique()">🖨️📈 IMPRIMER BILAN + GRAPHIQUE</button>
-<!-- === AJOUT SEULEMENT : EXCEL BILAN === -->
 <button onclick="exporterExcel()" class="btn-excel">📗 BILAN EN EXCEL</button>
 </div>
 </div>
@@ -591,13 +589,14 @@ else if(typeGraphique==='mois'){ donneesGraph=Object.keys(graphMois).sort().map(
 else if(typeGraphique==='produit'){ donneesGraph=Object.keys(graphProduit).sort((a,b)=>graphProduit[b].ben-graphProduit[a].ben).map(k=>({label:k, vente:graphProduit[k].vente, ben:graphProduit[k].ben, dette:graphProduit[k].dette})); }
 dessinerGraphique(donneesGraph, monnaie);
 surveillerJournal();
+sauvegarderAutoSilencieux();
 majRecu();
 }
 function partagerBilanWhatsApp(){
   let txt="BILAN KKF BUSINESS - "+(document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF")+"%0A"+document.getElementById('bilanJour').innerText+"%0A"+document.getElementById('bilanSemaine').innerText+"%0A"+document.getElementById('bilanMois').innerText+"%0A"+document.getElementById('bilanAnnee').innerText+"%0A"+document.getElementById('bilanProduit').innerText;
   window.open("https://wa.me/?text="+txt,"_blank");
 }
-function sauvegarder(){try{localStorage.setItem('kkf',document.getElementById('tableau').innerHTML);alert("Sauvegardé dans ton téléphone, même sans internet ✅");}catch(e){alert("Sauvegardé ✅");}}
+function sauvegarder(){sauvegarderAutoSilencieux();try{localStorage.setItem('kkf',document.getElementById('tableau').innerHTML);}catch(e){} alert("Sauvegardé dans ton téléphone, même sans internet ✅ Tout restera quand tu rouvres.");}
 function texteRecu(){
   return "RECU DE GARANTIE - "+document.getElementById('recuNomSociete').innerText+" | Tel: "+document.getElementById('recuNumSociete').innerText+" | Client: "+document.getElementById('recuClient').innerText+" | Produit: "+document.getElementById('recuProduit').innerText+" | Montant: "+document.getElementById('recuMontant').innerText+" | Date: "+document.getElementById('recuDate').innerText+" Heure: "+document.getElementById('recuHeure').innerText+" | Garantie jusqu'a: "+document.getElementById('recuFinGarantie').innerText+" | Signature Vendeur: | Merci de votre confiance, "+document.getElementById('recuMerciClient').innerText+" !";
 }
@@ -661,6 +660,7 @@ function effacerJournal(){
   afficherJournal();
 }
 function surveillerJournal(){
+  if(enChargement) return;
   let lignes=document.querySelectorAll('#tableau tr');
   lignes.forEach((tr, idx)=>{
     let nom=(tr.querySelector('.nomProduit')&&tr.querySelector('.nomProduit').value)||"Produit "+(idx+1);
@@ -704,12 +704,14 @@ function preparerCanvasSignature(canvas){
 function effacerPadSignature(){
   let c=document.getElementById('padSignature'); c.getContext('2d').clearRect(0,0,c.width,c.height);
   document.getElementById('signatureValidee').style.display='none';
+  sauvegarderAutoSilencieux();
 }
 function validerPadSignature(){
   let c=document.getElementById('padSignature');
   let img=document.getElementById('signatureValidee');
   img.src=c.toDataURL("image/png"); img.style.display='block';
   ajouterJournal('SYSTEME','Signature','Vendeur a signé le reçu avec le doigt','');
+  sauvegarderAutoSilencieux();
   alert("Signature validée ✅");
 }
 function ouvrirSignatureLigne(btn){
@@ -729,10 +731,10 @@ function validerSignatureLigne(){
   parent.innerHTML='<img src="'+url+'" class="signature-img"><br><button onclick="ouvrirSignatureLigne(this)">✍️ Re-signer</button>';
   ajouterJournal('SYSTEME','Signature','Signature doigt validée sur une ligne','');
   fermerSignatureLigne();
+  sauvegarderAutoSilencieux();
 }
 function fermerSignatureLigne(){ document.getElementById('modalSignature').style.display='none'; }
 
-/* === AJOUT SEULEMENT : EXPORTER VERS EXCEL === */
 function nettoyerPourExcel(txt){
   if(txt==null) return "";
   return String(txt).replace(/"/g,'""').replace(/\n/g,' ').replace(/\r/g,' ').trim();
@@ -800,16 +802,109 @@ function exporterJournalExcel(){
   alert("Journal Excel téléchargé ✅");
 }
 
+/* === AJOUT SEULEMENT : SAUVEGARDE QUI RESTE APRES FERMETURE === */
+let enChargement=false;
+let timerSauvegarde=null;
+function sauvegarderAutoSilencieux(){
+  if(enChargement) return;
+  clearTimeout(timerSauvegarde);
+  timerSauvegarde=setTimeout(()=>{
+    try{
+      let lignes=[];
+      document.querySelectorAll('#tableau tr').forEach(tr=>{
+        let inputs=tr.querySelectorAll('input');
+        let img=tr.querySelector('img');
+        lignes.push({
+          produit: inputs[0]?inputs[0].value:"",
+          client: inputs[1]?inputs[1].value:"",
+          date: inputs[2]?inputs[2].value:"",
+          pa: tr.querySelector('.pa')?tr.querySelector('.pa').value:"0",
+          pv: tr.querySelector('.pv')?tr.querySelector('.pv').value:"0",
+          ini: tr.querySelector('.ini')?tr.querySelector('.ini').value:"10",
+          ent: tr.querySelector('.ent')?tr.querySelector('.ent').value:"0",
+          ven: tr.querySelector('.ven')?tr.querySelector('.ven').value:"0",
+          ret: tr.querySelector('.ret')?tr.querySelector('.ret').value:"0",
+          dette: tr.querySelector('.dette')?tr.querySelector('.dette').value:"0",
+          signature: img?img.src:""
+        });
+      });
+      let data={
+        lignes:lignes,
+        nomSociete: document.getElementById('nomSociete')?document.getElementById('nomSociete').value:"",
+        numSociete: document.getElementById('numSociete')?document.getElementById('numSociete').value:"",
+        pays: document.getElementById('pays')?document.getElementById('pays').value:"",
+        dateGarantie: document.getElementById('dateGarantie')?document.getElementById('dateGarantie').value:"",
+        dureeGarantie: document.getElementById('dureeGarantie')?document.getElementById('dureeGarantie').value:"30",
+        signatureRecu: document.getElementById('signatureValidee')?document.getElementById('signatureValidee').src:"",
+        dateSauvegarde: new Date().toLocaleString('fr-FR')
+      };
+      localStorage.setItem('kkf_data_v2', JSON.stringify(data));
+      let info=document.getElementById('infoSauvegardeAuto');
+      if(info) info.innerText="✅ Sauvegardé à "+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+" - Tout restera même si tu fermes";
+    }catch(e){}
+  }, 300);
+}
+function chargerDonneesSauvegardees(){
+  let brut=null;
+  try{ brut=localStorage.getItem('kkf_data_v2'); }catch(e){}
+  if(!brut) return false;
+  try{
+    let data=JSON.parse(brut);
+    if(!data || !data.lignes || data.lignes.length==0) return false;
+    enChargement=true;
+    document.getElementById('tableau').innerHTML="";
+    if(data.nomSociete) document.getElementById('nomSociete').value=data.nomSociete;
+    if(data.numSociete) document.getElementById('numSociete').value=data.numSociete;
+    if(data.pays) document.getElementById('pays').value=data.pays;
+    if(data.dateGarantie) document.getElementById('dateGarantie').value=data.dateGarantie;
+    if(data.dureeGarantie) document.getElementById('dureeGarantie').value=data.dureeGarantie;
+    data.lignes.forEach(d=>{
+      let tr=document.createElement('tr');
+      let sigHTML = d.signature ? '<img src="'+d.signature+'" class="signature-img"><br><button onclick="ouvrirSignatureLigne(this)">✍️ Re-signer</button>' : '<button onclick="ouvrirSignatureLigne(this)">✍️ Signer avec doigt</button>';
+      tr.innerHTML=`<td><input class="nomProduit" placeholder="Ex: Mixeur" oninput="majRecu();calcul()" value=""><br><input type="date" class="dateOp" value="${d.date||dateAujourdhuiISO()}" onchange="calcul()" style="font-size:12px"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro" oninput="majRecu()" value=""></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1">Retourné ↩️ Cassé</option><option value="1">Retourné ↩️ Ne marche pas</option><option value="1">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td>${sigHTML}</td>`;
+      document.getElementById('tableau').appendChild(tr);
+      let inputs=tr.querySelectorAll('input');
+      if(inputs[0]) inputs[0].value=d.produit||"";
+      if(inputs[1]) inputs[1].value=d.client||"";
+      if(tr.querySelector('.pa')) tr.querySelector('.pa').value=d.pa||"0";
+      if(tr.querySelector('.pv')) tr.querySelector('.pv').value=d.pv||"0";
+      if(tr.querySelector('.ini')) tr.querySelector('.ini').value=d.ini||"10";
+      if(tr.querySelector('.ent')) tr.querySelector('.ent').value=d.ent||"0";
+      if(tr.querySelector('.ven')) tr.querySelector('.ven').value=d.ven||"0";
+      if(tr.querySelector('.ret')) tr.querySelector('.ret').value=d.ret||"0";
+      if(tr.querySelector('.dette')) tr.querySelector('.dette').value=d.dette||"0";
+    });
+    if(data.signatureRecu && data.signatureRecu.length>20){
+      let img=document.getElementById('signatureValidee');
+      img.src=data.signatureRecu; img.style.display='block';
+    }
+    // Initialiser dernierEtat pour ne pas re-écrire le journal au chargement
+    dernierEtatLignes={};
+    document.querySelectorAll('#tableau tr').forEach((tr,idx)=>{
+      dernierEtatLignes["ligne"+idx]={ent:+(tr.querySelector('.ent')?.value||0), ven:+(tr.querySelector('.ven')?.value||0), ret:+(tr.querySelector('.ret')?.value||0), dette:tr.querySelector('.dette')?.value||"0"};
+    });
+    enChargement=false;
+    return true;
+  }catch(e){ enChargement=false; return false; }
+}
+
 if(modeSauve) appliquerMode(modeSauve);
 else modeAuto();
 setInterval(modeAuto,30000);
-ajouterLigne();ajouterLigne();ajouterLigne();majRecu();
+let aDejaDesDonnees = chargerDonneesSauvegardees();
+if(!aDejaDesDonnees){ ajouterLigne();ajouterLigne();ajouterLigne(); }
+majRecu();
 document.getElementById('dateGarantie').valueAsDate=new Date();
 if(document.getElementById('filtreDate')) document.getElementById('filtreDate').value=dateAujourdhuiISO();
 calcul();
 afficherJournal();
 preparerCanvasSignature(document.getElementById('padSignature'));
 preparerCanvasSignature(document.getElementById('canvasSignatureLigne'));
+// Sauvegarde aussi quand tu changes société / pays / garantie
+['nomSociete','numSociete','pays','dateGarantie','dureeGarantie'].forEach(id=>{
+  let el=document.getElementById(id);
+  if(el) el.addEventListener('change', sauvegarderAutoSilencieux);
+});
 </script>
 <div style="text-align:center; background:white; padding:20px; border-radius:20px; margin:20px; border:3px solid gold">
 <h3 style="color:#B8860B">📱 SCANNEZ-MOI !</h3>
