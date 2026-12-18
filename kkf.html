@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KKF BUSINESS - KONAN KOUAME FELIX 2026</title>
 <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="kkf-logo[1].jpg">
-<link rel="apple-touch-icon" href="kkf-logo[1].jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="kkf-logo.jpg">
+<link rel="apple-touch-icon" href="kkf-logo.jpg">
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0;padding:10px}
@@ -53,9 +54,6 @@ body.mode-jour{background:#f5f5f5;color:#000}
 body.mode-jour h1, body.mode-jour h2{color:#B8860B}
 body.mode-jour .gold{background:#FFD700}
 body.mode-nuit{background:#111;color:#fff}
-@media(max-width:700px){table{font-size:11px} th,td{padding:3px}}
-@media print{body{background:#fff;color:#000} #app > *:not(#zoneRecu){display:none !important} #zoneRecu{display:block !important} #splash{display:none !important}}
-/* === AJOUT SEULEMENT === */
 .journal-box{background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0}
 .journal-ligne{border-bottom:1px solid #eee;padding:7px 4px;font-size:13px;text-align:left}
 .badge-entree{background:#03A9F4;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px}
@@ -68,11 +66,14 @@ body.mode-nuit{background:#111;color:#fff}
 #modalSignature .boite{background:#fff;color:#000;padding:15px;border-radius:15px;width:100%;max-width:480px;text-align:center}
 .signature-img{width:100%;max-width:220px;border:1px solid #ddd;border-radius:8px;background:#fff}
 .btn-excel{background:#217346 !important;color:#fff !important}
+.btn-danger{background:#D32F2F !important;color:#fff !important}
+@media(max-width:700px){table{font-size:11px} th,td{padding:3px}}
+@media print{body{background:#fff;color:#000} #app > *:not(#zoneRecu){display:none !important} #zoneRecu{display:block !important} #splash{display:none !important} #modalSignature{display:none !important}}
 </style>
 </head>
 <body>
 <div id="splash">
-<img src="Kkf-logo(1).jpg" style="width:120px;height:120px;object-fit:cover;border-radius:50%;border:4px solid gold;box-shadow:0 0 30px gold">
+<img src="kkf-logo.jpg" style="width:120px;height:120px;object-fit:cover;border-radius:50%;border:4px solid gold;box-shadow:0 0 30px gold">
 <div style="font-size:60px">👑</div>
 <h1 style="font-size:30px;margin:5px">KONAN KOUAME FÉLIX<br>(KKF)<br>2026</h1>
 <img src="felix-photo.jpg" alt="Konan Kouame Felix" style="width:90%;max-width:320px;height:320px;object-fit:cover;border-radius:20px;border:4px solid gold;box-shadow:0 0 30px gold;margin:10px 0">
@@ -82,7 +83,6 @@ body.mode-nuit{background:#111;color:#fff}
 <p>⭐ Application Internationale</p>
 <button onclick="entrerDansApp()" style="background:gold;color:#000;font-size:18px;padding:12px 25px;margin-top:10px">➡️ ENTRER DANS MON BUSINESS</button>
 </div>
-
 <div id="app">
 <h1>👑 KKF BUSINESS</h1>
 <div style="text-align:center">
@@ -91,7 +91,9 @@ body.mode-nuit{background:#111;color:#fff}
 </div>
 <p style="text-align:center;margin:0">Application Sans Internet</p>
 <div style="text-align:center">
-<button onclick="changerMode()" id="btnMode" style="background:#333;color:gold;border:1px solid gold">🌙 MODE NUIT AUTO / ☀️ MODE JOUR AUTO</button>
+<button onclick="changerModeManuel()" id="btnMode" style="background:#333;color:gold;border:1px solid gold">🌙 MODE NUIT / ☀️ MODE JOUR</button>
+<button onclick="activerModeAuto()" style="background:#000;color:gold;border:1px solid gold">🔄 REMETTRE AUTO</button>
+<br><span id="infoModeAuto" style="font-size:12px;color:gold">Mode AUTO : Jour 6h-18h, Nuit 18h-6h</span>
 </div>
 <div class="gold">
 🏢 Nom de la Société : <input type="text" id="nomSociete" placeholder="Écris le nom de ta société" oninput="majSociete()" style="width:200px">
@@ -102,14 +104,10 @@ body.mode-nuit{background:#111;color:#fff}
 <option value="fr">Français</option><option value="en">English</option><option value="ar">العربية - Arabe</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="zh">中文 - Chinois</option><option value="hi">Hindi</option><option value="tr">Türkçe</option><option value="ru">Russe</option><option value="sw">Swahili</option><option value="bm">Dioula / Bambara</option><option value="ln">Lingala</option><option value="wo">Wolof</option><option value="ha">Haoussa</option><option value="yo">Yoruba</option><option value="ig">Igbo</option><option value="bci">Baoulé</option><option value="fon">Fon</option><option value="ee">Éwé</option><option value="mos">Mooré</option>
 </select>
 </div>
-
 <div class="premium">
-<b>👑 KKF BUSINESS PREMIUM</b><br>Débloque tout : Ventes illimitées, Dette, Signature, Graphique<br><br>
-<b>⭐ Bientôt disponible sur Google Play</b><br>
-<span style="font-size:13px">Pour le moment, l'application est gratuite pour tous.</span><br>
-<span id="statutPremium" style="font-weight:bold;color:green">Statut : GRATUIT</span>
+<b>👑 KKF BUSINESS - 100% GRATUITE</b><br>Toutes les fonctions sont gratuites : Ventes, Dette, Signature, Graphique, Journal, Excel<br><br>
+<span id="statutPremium" style="font-weight:bold;color:green">Statut : GRATUIT POUR TOUS ✅</span>
 </div>
-
 <div class="gold">
 🌍 Pays du Client :
 <select id="pays" onchange="changerPays()">
@@ -168,14 +166,13 @@ body.mode-nuit{background:#111;color:#fff}
 <div style="overflow-x:auto">
 <table>
 <thead>
-<tr><th class="th-produit">Produit / Photo / 📅 Date</th><th class="th-client">Client / Tel <span id="ind">+225</span></th><th class="th-achat">Prix Achat</th><th class="th-vente">Prix Vente</th><th class="th-benef">Bénéfice</th><th class="th-stock-init">Stock Initial</th><th class="th-entree">Entrée</th><th class="th-vendu">Vendu</th><th class="th-retour">Retour ↩️</th><th class="th-stock-final">Stock Final AUTO</th><th class="th-dette">Dette ?</th><th class="th-signature">Signature</th></tr>
+<tr><th class="th-produit">Produit / Photo / 📅 Date</th><th class="th-client">Client / Tel <span id="ind">+225</span></th><th class="th-achat">Prix Achat</th><th class="th-vente">Prix Vente</th><th class="th-benef">Bénéfice</th><th class="th-stock-init">Stock Initial</th><th class="th-entree">Entrée</th><th class="th-vendu">Vendu</th><th class="th-retour">Retour ↩️</th><th class="th-stock-final">Stock Final AUTO</th><th class="th-dette">Dette ?</th><th class="th-signature">Signature</th><th style="background:#333;color:#fff">Supprimer</th></tr>
 </thead>
 <tbody id="tableau"></tbody>
 </table>
 </div>
 <div class="gold bilan" id="bilan">Bilan KKF : Ventes : 0 | Bénéfice Total : 0 F | Dette Totale : 0 F | Stock Final Total : 0 | Retours : 0</div>
 <div id="alerteStock" style="background:#fff;color:#D32F2F;padding:10px;border-radius:10px;margin:8px 0;font-weight:bold;text-align:center;display:none"></div>
-
 <div class="journal-box" id="zoneJournal">
 <h2 style="color:#B8860B;margin:5px">📒 JOURNAL AUTOMATIQUE KKF</h2>
 <p style="text-align:center;font-size:13px">Toutes les entrées et sorties s'écrivent toutes seules ici.</p>
@@ -187,7 +184,6 @@ Filtre : <select id="filtreJournal" onchange="afficherJournal()" style="border:1
 </div>
 <div id="listeJournal" style="margin-top:10px">Aucune opération pour le moment.</div>
 </div>
-
 <div class="bilan-auto" id="zoneBilan">
 <h2 style="color:#B8860B;margin:5px">📊 BILAN AUTOMATIQUE KKF</h2>
 <p style="text-align:center;font-size:13px">Choisis une date. Tout se calcule tout seul : jour, semaine, mois, année et par produit.</p>
@@ -216,7 +212,6 @@ Filtre Produit : <select id="filtreProduit" onchange="calcul()" style="border:1p
 <button onclick="exporterExcel()" class="btn-excel">📗 BILAN EN EXCEL</button>
 </div>
 </div>
-
 <div class="graphique-box" id="zoneGraphique">
 <h2 style="color:#B8860B;margin:5px">📈 GRAPHIQUE KKF - TON ARGENT EN DESSIN</h2>
 <p style="font-size:13px">🟢 Barre verte = Bénéfice &nbsp; 🔴 Barre rouge = Dette &nbsp; 🟡 Barre jaune = Total Ventes</p>
@@ -231,7 +226,6 @@ Filtre Produit : <select id="filtreProduit" onchange="calcul()" style="border:1p
 <button onclick="partagerGraphiqueWhatsApp()" style="background:#25D366;color:#fff">📱 PARTAGER GRAPHIQUE</button>
 <button onclick="imprimerBilanAvecGraphique()">🖨️ IMPRIMER GRAPHIQUE</button>
 </div>
-
 <div class="gold">⚠️ Dette : Si un client ne paye pas, clique sur <button onclick="rappelerVrai()">📱 RAPPELER LE CLIENT SUR WHATSAPP</button> <span id="msgDette">Aucune dette pour le moment ✅</span></div>
 <div id="zoneRecu" class="recu">
 <b>🧾 REÇU OFFICIEL DE GARANTIE - <span id="recuNomSociete">Nom de la Société</span></b><br>
@@ -272,18 +266,19 @@ Merci de votre confiance, <b id="recuMerciClient">___________</b> !<br>
 <button onclick="partagerWhatsApp()" style="background:#25D366;color:#fff">📱 PARTAGER WHATSAPP</button>
 <button onclick="partagerAutre()">🔗 PARTAGER AUTRE</button>
 </div>
-
 <div style="background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0;font-size:13px">
 <h3 style="color:#B8860B;text-align:center">🔒 Politique de Confidentialité - KKF BUSINESS</h3>
-<p><b>1.</b> KKF BUSINESS est créée par KONAN KOUAME FELIX. Tes données (ventes, clients, stock) restent dans ton téléphone. Nous ne les vendons pas, nous ne les partageons pas.</p>
+<p><b>1.</b> KKF BUSINESS est créée par KONAN KOUAME FELIX. Tes données (ventes, clients, stock) restent dans ton téléphone. Nous ne les vendons pas, nous ne les partageons pas. Nous ne collectons aucune donnée personnelle sur un serveur.</p>
 <p><b>2.</b> L'application fonctionne sans internet. Aucune donnée n'est envoyée à un serveur sans ton action.</p>
 <p><b>3.</b> Quand tu cliques sur "Partager sur WhatsApp", c'est toi qui choisis d'envoyer. Nous n'envoyons rien tout seul.</p>
-<p><b>4.</b> Pour supprimer tes données, efface les lignes du tableau ou efface les données de l'application dans les paramètres de ton téléphone.</p>
-<p><b>5.</b> Contact : via KKF BUSINESS.</p>
+<p><b>4. Effacer tes données :</b> Tu peux effacer toutes tes données à tout moment en cliquant sur le bouton ci-dessous. Tout sera supprimé de ton téléphone.</p>
+<p><b>5. Contact :</b> Pour toute question sur tes données, contacte KONAN KOUAME FELIX via KKF BUSINESS. Politique complète en ligne : <a href="https://kouamefelix63.github.io/mon-premier-projet/politique.html" target="_blank">Voir la politique complète</a></p>
+<div style="text-align:center">
+<button onclick="effacerToutesDonnees()" class="btn-danger">🗑️ EFFACER TOUTES MES DONNÉES</button>
+</div>
 </div>
 <p style="text-align:center;color:gold">© 2026 KONAN KOUAME FÉLIX (KKF) - Tous droits réservés - Fonctionne sans internet</p>
 </div>
-
 <div id="modalSignature">
 <div class="boite">
 <h3 style="color:#B8860B;margin:5px">✍️ Signe avec ton doigt</h3>
@@ -295,616 +290,63 @@ Merci de votre confiance, <b id="recuMerciClient">___________</b> !<br>
 <button onclick="fermerSignatureLigne()" style="background:#D32F2F;color:#fff">❌ Annuler</button>
 </div>
 </div>
-
 <script>
-const TRAD = {
-fr:{chargement:"Chargement de KKF BUSINESS...",sans_internet:"✅ Fonctionne sans internet",internationale:"⭐ Application Internationale"},
-en:{chargement:"Loading KKF BUSINESS...",sans_internet:"✅ Works without internet",internationale:"⭐ International Application"},
-es:{chargement:"Cargando KKF BUSINESS...",sans_internet:"✅ Funciona sin internet",internationale:"⭐ Aplicación Internacional"},
-ar:{chargement:"جارٍ تحميل KKF BUSINESS...",sans_internet:"✅ يعمل بدون انترنت",internationale:"⭐ تطبيق دولي"},
-pt:{chargement:"Carregando KKF BUSINESS...",sans_internet:"✅ Funciona sem internet",internationale:"⭐ Aplicação Internacional"}
-};
-function traduire(){
-  let l=document.getElementById('langue').value;
-  let d=TRAD[l]||TRAD.fr;
-  let sel=document.getElementById('dureeGarantie');
-  if(l=='en'){sel.options[0].text="2 Weeks";sel.options[1].text="1 Month";sel.options[2].text="3 Months";sel.options[3].text="6 Months";sel.options[4].text="1 Year";sel.options[5].text="2 Years";}
-  else if(l=='es'){sel.options[0].text="2 Semanas";sel.options[1].text="1 Mes";sel.options[2].text="3 Meses";sel.options[3].text="6 Meses";sel.options[4].text="1 Año";sel.options[5].text="2 Años";}
-  else if(l=='ar'){sel.options[0].text="أسبوعان";sel.options[1].text="شهر واحد";sel.options[2].text="3 أشهر";sel.options[3].text="6 أشهر";sel.options[4].text="سنة واحدة";sel.options[5].text="سنتان";}
-  else {sel.options[0].text="2 Semaines";sel.options[1].text="1 Mois";sel.options[2].text="3 Mois";sel.options[3].text="6 Mois";sel.options[4].text="1 An";sel.options[5].text="2 Ans";}
-  if(l=='ar') document.body.dir='rtl'; else document.body.dir='ltr';
-}
-function entrerDansApp(){
-  document.getElementById('splash').style.display='none';
-  document.getElementById('app').style.display='block';
-}
+const TRAD={fr:{chargement:"Chargement de KKF BUSINESS..."},en:{chargement:"Loading KKF BUSINESS..."},es:{chargement:"Cargando KKF BUSINESS..."},ar:{chargement:"جارٍ تحميل KKF BUSINESS..."},pt:{chargement:"Carregando KKF BUSINESS..."}};
+function traduire(){let l=document.getElementById('langue').value;let sel=document.getElementById('dureeGarantie');if(l=='en'){sel.options[0].text="2 Weeks";sel.options[1].text="1 Month";sel.options[2].text="3 Months";sel.options[3].text="6 Months";sel.options[4].text="1 Year";sel.options[5].text="2 Years";}else if(l=='es'){sel.options[0].text="2 Semanas";sel.options[1].text="1 Mes";sel.options[2].text="3 Meses";sel.options[3].text="6 Meses";sel.options[4].text="1 Año";sel.options[5].text="2 Años";}else if(l=='ar'){sel.options[0].text="أسبوعان";sel.options[1].text="شهر واحد";sel.options[2].text="3 أشهر";sel.options[3].text="6 أشهر";sel.options[4].text="سنة واحدة";sel.options[5].text="سنتان";}else{sel.options[0].text="2 Semaines";sel.options[1].text="1 Mois";sel.options[2].text="3 Mois";sel.options[3].text="6 Mois";sel.options[4].text="1 An";sel.options[5].text="2 Ans";}if(l=='ar')document.body.dir='rtl';else document.body.dir='ltr';}
+function entrerDansApp(){document.getElementById('splash').style.display='none';document.getElementById('app').style.display='block';}
 function changerPays(){let v=document.getElementById('pays').value.split('|');document.getElementById('infoPays').innerText="Pays : "+v[2]+" | Indicatif : "+v[0]+" | Monnaie : "+v[1];document.getElementById('ind').innerText=v[0];document.getElementById('recuPays').innerText=v[2];majRecu();}
-function majSociete(){
-  let nom=document.getElementById('nomSociete').value || "Nom de la Société";
-  let num=document.getElementById('numSociete').value || "____________";
-  document.getElementById('recuNomSociete').innerText=nom;
-  document.getElementById('recuMerciSociete').innerText=nom;
-  document.getElementById('recuNumSociete').innerText=num;
-  document.getElementById('recuMerciNum').innerText=num;
-}
-function majRecu(){
-  let now=new Date();
-  let dateInput=document.getElementById('dateGarantie').value;
-  let debut=dateInput ? new Date(dateInput) : now;
-  let dateStr=debut.toLocaleDateString('fr-FR');
-  let heureStr=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  let duree=parseInt(document.getElementById('dureeGarantie').value||30);
-  let fin=new Date(debut); fin.setDate(fin.getDate()+duree);
-  document.getElementById('recuDate').innerText=dateStr;
-  document.getElementById('recuHeure').innerText=heureStr;
-  document.getElementById('recuFinGarantie').innerText=fin.toLocaleDateString('fr-FR');
-  let lignes=document.querySelectorAll('#tableau tr');
-  lignes.forEach(tr=>{
-    let inputs=tr.querySelectorAll('input');
-    if(inputs[0] && inputs[0].value) document.getElementById('recuProduit').innerText=inputs[0].value;
-    if(inputs[1] && inputs[1].value){ document.getElementById('recuClient').innerText=inputs[1].value; document.getElementById('recuMerciClient').innerText=inputs[1].value; }
-    let pv=tr.querySelector('.pv');
-    if(pv && pv.value && pv.value!="0") document.getElementById('recuMontant').innerText=pv.value+" - "+document.getElementById('pays').value.split('|')[1];
-  });
-}
-function rappelerVrai(){
-  let detteTxt=document.getElementById('msgDette').innerText;
-  let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";
-  let txt=encodeURIComponent("Bonjour, c'est "+nom+". Tu me dois encore de l'argent pour ta commande. Merci de payer. - KKF BUSINESS. "+detteTxt);
-  window.open("https://wa.me/?text="+txt,"_blank");
-}
-function dateAujourdhuiISO(){ let d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0'); }
-function voirAujourdhui(){ document.getElementById('filtreDate').value=dateAujourdhuiISO(); calcul(); }
-function voirCetteSemaine(){ document.getElementById('filtreDate').value=dateAujourdhuiISO(); calcul(); alert("Bilan de cette semaine affiché en bas 👇"); }
-function lundiDeLaSemaine(dateStr){
-  let d=new Date(dateStr+"T12:00:00");
-  let jour=d.getDay();
-  let diff = jour===0 ? -6 : 1-jour;
-  d.setDate(d.getDate()+diff);
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');
-}
-function dimancheDeLaSemaine(dateStr){
-  let lundi=lundiDeLaSemaine(dateStr);
-  let d=new Date(lundi+"T12:00:00"); d.setDate(d.getDate()+6);
-  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');
-}
-function imprimerBilan(){
-  let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";
-  let tel=document.getElementById('recuNumSociete')?document.getElementById('recuNumSociete').innerText:"";
-  let now=new Date();
-  let dateHeure=now.toLocaleDateString('fr-FR')+" à "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  let bilanHTML=document.getElementById('zoneBilan').innerHTML;
-  let div=document.createElement('div'); div.innerHTML=bilanHTML;
-  div.querySelectorAll('button,input,select').forEach(e=>e.remove());
-  let w=window.open('','_blank');
-  w.document.write('<html><head><meta charset="UTF-8"><title>BILAN KKF</title><style>body{font-family:Arial;background:#fff;color:#000;padding:20px} .box{background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin:8px 0} h1,h2{color:#B8860B;text-align:center} .entete{text-align:center;border:2px solid gold;border-radius:12px;padding:12px;margin-bottom:12px} .sign{margin-top:30px;display:flex;justify-content:space-between} </style></head><body>');
-  w.document.write('<div class="entete"><h1>👑 KKF BUSINESS - BILAN OFFICIEL</h1><b>'+nom+'</b><br>Tel : '+tel+'<br>Imprimé le : '+dateHeure+'<br>Par : KONAN KOUAME FELIX</div>');
-  w.document.write('<div>'+div.innerHTML+'</div>');
-  w.document.write('<div style="background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin-top:10px"><b>Bilan Total :</b> '+document.getElementById('bilan').innerText+'</div>');
-  w.document.write('<div class="sign"><span>Signature Vendeur : ___________________</span><span>Date : '+now.toLocaleDateString('fr-FR')+'</span></div>');
-  w.document.write('<p style="text-align:center">© 2026 KONAN KOUAME FELIX (KKF)</p>');
-  w.document.write('</body></html>');
-  w.document.close();
-  setTimeout(()=>{ w.print(); }, 500);
-}
-function imprimerBilanAvecGraphique(){
-  let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";
-  let tel=document.getElementById('recuNumSociete')?document.getElementById('recuNumSociete').innerText:"";
-  let now=new Date();
-  let dateHeure=now.toLocaleDateString('fr-FR')+" à "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  let bilanHTML=document.getElementById('zoneBilan').innerHTML;
-  let div=document.createElement('div'); div.innerHTML=bilanHTML;
-  div.querySelectorAll('button,input,select').forEach(e=>e.remove());
-  let imgGraph="";
-  try{ imgGraph=document.getElementById('graphique').toDataURL("image/png"); }catch(e){}
-  let graphTexte=document.getElementById('graphiqueTexte')?document.getElementById('graphiqueTexte').innerText:"";
-  let w=window.open('','_blank');
-  w.document.write('<html><head><meta charset="UTF-8"><title>BILAN + GRAPHIQUE KKF</title><style>body{font-family:Arial;background:#fff;color:#000;padding:20px} .box{background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin:8px 0} h1,h2{color:#B8860B;text-align:center} .entete{text-align:center;border:2px solid gold;border-radius:12px;padding:12px;margin-bottom:12px} img{width:100%;max-width:650px;border:2px solid gold;border-radius:12px} .sign{margin-top:30px;display:flex;justify-content:space-between} </style></head><body>');
-  w.document.write('<div class="entete"><h1>👑 KKF BUSINESS - BILAN + GRAPHIQUE</h1><b>'+nom+'</b><br>Tel : '+tel+'<br>Imprimé le : '+dateHeure+'<br>Par : KONAN KOUAME FELIX</div>');
-  w.document.write('<div>'+div.innerHTML+'</div>');
-  w.document.write('<h2>📈 GRAPHIQUE KKF</h2><p>🟡 Vente &nbsp; 🟢 Bénéfice &nbsp; 🔴 Dette</p>');
-  if(imgGraph) w.document.write('<img src="'+imgGraph+'">');
-  w.document.write('<p><b>'+graphTexte+'</b></p>');
-  w.document.write('<div style="background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin-top:10px"><b>Bilan Total :</b> '+document.getElementById('bilan').innerText+'</div>');
-  w.document.write('<div class="sign"><span>Signature Vendeur : ___________________</span><span>Date : '+now.toLocaleDateString('fr-FR')+'</span></div>');
-  w.document.write('<p style="text-align:center">© 2026 KONAN KOUAME FELIX (KKF)</p>');
-  w.document.write('</body></html>');
-  w.document.close();
-  setTimeout(()=>{ w.print(); }, 500);
-}
+function majSociete(){let nom=document.getElementById('nomSociete').value||"Nom de la Société";let num=document.getElementById('numSociete').value||"____________";document.getElementById('recuNomSociete').innerText=nom;document.getElementById('recuMerciSociete').innerText=nom;document.getElementById('recuNumSociete').innerText=num;document.getElementById('recuMerciNum').innerText=num;sauvegarderAutoSilencieux();}
+function majRecu(){let now=new Date();let dateInput=document.getElementById('dateGarantie').value;let debut=dateInput?new Date(dateInput):now;let dateStr=debut.toLocaleDateString('fr-FR');let heureStr=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});let duree=parseInt(document.getElementById('dureeGarantie').value||30);let fin=new Date(debut);fin.setDate(fin.getDate()+duree);document.getElementById('recuDate').innerText=dateStr;document.getElementById('recuHeure').innerText=heureStr;document.getElementById('recuFinGarantie').innerText=fin.toLocaleDateString('fr-FR');let lignes=document.querySelectorAll('#tableau tr');lignes.forEach(tr=>{let inputs=tr.querySelectorAll('input');if(inputs[0]&&inputs[0].value)document.getElementById('recuProduit').innerText=inputs[0].value;if(inputs[2]&&inputs[2].value){document.getElementById('recuClient').innerText=inputs[2].value;document.getElementById('recuMerciClient').innerText=inputs[2].value;}let pv=tr.querySelector('.pv');if(pv&&pv.value&&pv.value!="0")document.getElementById('recuMontant').innerText=pv.value+" - "+document.getElementById('pays').value.split('|')[1];});}
+function rappelerVrai(){let detteTxt=document.getElementById('msgDette').innerText;let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";let txt=encodeURIComponent("Bonjour, c'est "+nom+". Tu me dois encore de l'argent pour ta commande. Merci de payer. - KKF BUSINESS. "+detteTxt);window.open("https://wa.me/?text="+txt,"_blank");}
+function dateAujourdhuiISO(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');}
+function voirAujourdhui(){document.getElementById('filtreDate').value=dateAujourdhuiISO();calcul();}
+function voirCetteSemaine(){document.getElementById('filtreDate').value=dateAujourdhuiISO();calcul();alert("Bilan de cette semaine affiché en bas 👇");}
+function lundiDeLaSemaine(dateStr){let d=new Date(dateStr+"T12:00:00");let jour=d.getDay();let diff=jour===0?-6:1-jour;d.setDate(d.getDate()+diff);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');}
+function dimancheDeLaSemaine(dateStr){let lundi=lundiDeLaSemaine(dateStr);let d=new Date(lundi+"T12:00:00");d.setDate(d.getDate()+6);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');}
+function imprimerBilan(){let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";let tel=document.getElementById('recuNumSociete')?document.getElementById('recuNumSociete').innerText:"";let now=new Date();let dateHeure=now.toLocaleDateString('fr-FR')+" à "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});let bilanHTML=document.getElementById('zoneBilan').innerHTML;let div=document.createElement('div');div.innerHTML=bilanHTML;div.querySelectorAll('button,input,select').forEach(e=>e.remove());let w=window.open('','_blank');w.document.write('<html><head><meta charset="UTF-8"><title>BILAN KKF</title><style>body{font-family:Arial;background:#fff;color:#000;padding:20px} .box{background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin:8px 0} h1,h2{color:#B8860B;text-align:center} .entete{text-align:center;border:2px solid gold;border-radius:12px;padding:12px;margin-bottom:12px} .sign{margin-top:30px;display:flex;justify-content:space-between} </style></head><body>');w.document.write('<div class="entete"><h1>👑 KKF BUSINESS - BILAN OFFICIEL</h1><b>'+nom+'</b><br>Tel : '+tel+'<br>Imprimé le : '+dateHeure+'<br>Par : KONAN KOUAME FELIX</div>');w.document.write('<div>'+div.innerHTML+'</div>');w.document.write('<div style="background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin-top:10px"><b>Bilan Total :</b> '+document.getElementById('bilan').innerText+'</div>');w.document.write('<div class="sign"><span>Signature Vendeur : ___________________</span><span>Date : '+now.toLocaleDateString('fr-FR')+'</span></div>');w.document.write('<p style="text-align:center">© 2026 KONAN KOUAME FELIX (KKF)</p>');w.document.write('</body></html>');w.document.close();setTimeout(()=>{w.print();},500);}
+function imprimerBilanAvecGraphique(){let nom=document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF";let tel=document.getElementById('recuNumSociete')?document.getElementById('recuNumSociete').innerText:"";let now=new Date();let dateHeure=now.toLocaleDateString('fr-FR')+" à "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});let bilanHTML=document.getElementById('zoneBilan').innerHTML;let div=document.createElement('div');div.innerHTML=bilanHTML;div.querySelectorAll('button,input,select').forEach(e=>e.remove());let imgGraph="";try{imgGraph=document.getElementById('graphique').toDataURL("image/png");}catch(e){}let graphTexte=document.getElementById('graphiqueTexte')?document.getElementById('graphiqueTexte').innerText:"";let w=window.open('','_blank');w.document.write('<html><head><meta charset="UTF-8"><title>BILAN + GRAPHIQUE KKF</title><style>body{font-family:Arial;background:#fff;color:#000;padding:20px} .box{background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin:8px 0} h1,h2{color:#B8860B;text-align:center} .entete{text-align:center;border:2px solid gold;border-radius:12px;padding:12px;margin-bottom:12px} img{width:100%;max-width:650px;border:2px solid gold;border-radius:12px} .sign{margin-top:30px;display:flex;justify-content:space-between} </style></head><body>');w.document.write('<div class="entete"><h1>👑 KKF BUSINESS - BILAN + GRAPHIQUE</h1><b>'+nom+'</b><br>Tel : '+tel+'<br>Imprimé le : '+dateHeure+'<br>Par : KONAN KOUAME FELIX</div>');w.document.write('<div>'+div.innerHTML+'</div>');w.document.write('<h2>📈 GRAPHIQUE KKF</h2><p>🟡 Vente &nbsp; 🟢 Bénéfice &nbsp; 🔴 Dette</p>');if(imgGraph)w.document.write('<img src="'+imgGraph+'">');w.document.write('<p><b>'+graphTexte+'</b></p>');w.document.write('<div style="background:#FFF8E1;border:2px solid gold;border-radius:12px;padding:10px;margin-top:10px"><b>Bilan Total :</b> '+document.getElementById('bilan').innerText+'</div>');w.document.write('<p style="text-align:center">© 2026 KONAN KOUAME FELIX (KKF)</p>');w.document.write('</body></html>');w.document.close();setTimeout(()=>{w.print();},500);}
 let typeGraphique='jour';
-function changerGraphique(type){
-  typeGraphique=type;
-  ['jour','semaine','mois','produit'].forEach(t=>{
-    let b=document.getElementById('btnGraph'+t.charAt(0).toUpperCase()+t.slice(1));
-    if(b) b.classList.toggle('actif', t===type);
-  });
-  calcul();
-}
-function dessinerGraphique(donnees, monnaie){
-  let canvas=document.getElementById('graphique');
-  if(!canvas) return;
-  let ctx=canvas.getContext('2d');
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  let txt=document.getElementById('graphiqueTexte');
-  if(!donnees || donnees.length===0){
-    ctx.fillStyle="#000"; ctx.font="bold 16px Arial"; ctx.textAlign="center";
-    ctx.fillText("Ajoute une vente pour voir ton graphique 📈", 350, 160);
-    if(txt) txt.innerText="Aucune vente pour le moment.";
-    return;
-  }
-  let max=0;
-  donnees.forEach(d=>{ max=Math.max(max, d.vente, d.ben, d.dette); });
-  if(max===0) max=1;
-  let margeBas=55, margeHaut=30, margeGauche=10;
-  let zoneH=canvas.height-margeBas-margeHaut;
-  let largeurGroupe=(canvas.width-margeGauche*2)/donnees.length;
-  let largeurBarre=Math.max(8, Math.min(28, (largeurGroupe-12)/3));
-  ctx.strokeStyle="#000"; ctx.beginPath(); ctx.moveTo(10, canvas.height-margeBas); ctx.lineTo(canvas.width-10, canvas.height-margeBas); ctx.stroke();
-  donnees.forEach((d,i)=>{
-    let x0=margeGauche + i*largeurGroupe + 6;
-    let yBase=canvas.height-margeBas;
-    let barres=[{v:d.vente,c:"#FFC107"},{v:d.ben,c:"#2E7D32"},{v:d.dette,c:"#D32F2F"}];
-    barres.forEach((b,bi)=>{
-      let h=(b.v/max)*zoneH;
-      let x=x0+bi*(largeurBarre+2);
-      ctx.fillStyle=b.c;
-      ctx.fillRect(x, yBase-h, largeurBarre, h);
-      if(b.v>0){
-        ctx.fillStyle="#000"; ctx.font="bold 11px Arial"; ctx.textAlign="center";
-        ctx.fillText(b.v, x+largeurBarre/2, yBase-h-4);
-      }
-    });
-    ctx.fillStyle="#000"; ctx.font="bold 11px Arial"; ctx.textAlign="center";
-    let label=d.label.length>12 ? d.label.substring(0,12) : d.label;
-    ctx.fillText(label, x0+largeurGroupe/2-6, canvas.height-35);
-    ctx.font="10px Arial"; ctx.fillStyle="#555";
-    ctx.fillText("B:"+d.ben, x0+largeurGroupe/2-6, canvas.height-18);
-  });
-  if(txt){
-    let totalBen=donnees.reduce((s,d)=>s+d.ben,0);
-    txt.innerText="Total Bénéfice sur ce graphique : "+totalBen+" "+monnaie+" ✅ | 🟡 Vente  🟢 Bénéfice  🔴 Dette";
-  }
-}
-function partagerGraphiqueWhatsApp(){
-  let canvas=document.getElementById('graphique');
-  try{
-    let url=canvas.toDataURL("image/png");
-    let a=document.createElement('a'); a.href=url; a.download="graphique-KKF.png"; a.click();
-    alert("Graphique téléchargé en photo 📸 ! Maintenant envoie la photo sur WhatsApp.");
-  }catch(e){ alert("Prends une capture d'écran du graphique et envoie-la sur WhatsApp 📸"); }
-}
-function ajouterLigne(){
-let tr=document.createElement('tr');
-let today=dateAujourdhuiISO();
-tr.innerHTML=`<td><input class="nomProduit" placeholder="Ex: Mixeur" oninput="majRecu();calcul()"><br><input type="date" class="dateOp" value="${today}" onchange="calcul()" style="font-size:12px"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro" oninput="majRecu()"></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1">Retourné ↩️ Cassé</option><option value="1">Retourné ↩️ Ne marche pas</option><option value="1">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td><button onclick="ouvrirSignatureLigne(this)">✍️ Signer avec doigt</button></td>`;
-document.getElementById('tableau').appendChild(tr);calcul();majRecu();
-}
-function calcul(){
-let totBen=0, totDette=0, nb=0, totRet=0;
-let monnaie=document.getElementById('pays').value.split('|')[1] || "F";
-let filtre=document.getElementById('filtreDate') ? document.getElementById('filtreDate').value : dateAujourdhuiISO();
-if(!filtre) filtre=dateAujourdhuiISO();
-let moisFiltre=filtre.substring(0,7);
-let anneeFiltre=filtre.substring(0,4);
-let lundi=lundiDeLaSemaine(filtre);
-let dimanche=dimancheDeLaSemaine(filtre);
-let bJourBen=0,bJourVente=0,bJourNb=0,bJourDette=0;
-let bSemBen=0,bSemVente=0,bSemNb=0,bSemDette=0;
-let bMoisBen=0,bMoisVente=0,bMoisNb=0,bMoisDette=0;
-let bAnneeBen=0,bAnneeVente=0,bAnneeNb=0,bAnneeDette=0;
-let parProduit={};
-let listeProduits=new Set();
-let graphJour={}, graphSemaine={}, graphMois={}, graphProduit={};
-let stockParProduit={};
-let stockSansNom=0;
-let alertes=[];
-document.querySelectorAll('#tableau tr').forEach(tr=>{
-let pa=+tr.querySelector('.pa').value||0; let pv=+tr.querySelector('.pv').value||0;
-let ben=pv-pa; tr.querySelector('.ben').innerText=ben;
-let iniInput=+tr.querySelector('.ini').value||0; let ent=+tr.querySelector('.ent').value||0; let ven=+tr.querySelector('.ven').value||0; let ret=+tr.querySelector('.ret').value||0;
-let nomEl=tr.querySelector('.nomProduit');
-let nomProd=nomEl && nomEl.value ? nomEl.value.trim() : "";
-let fin=0;
-if(nomProd){
-  let stockAvant = (nomProd in stockParProduit) ? stockParProduit[nomProd] : iniInput;
-  fin = stockAvant + ent - ven + ret;
-  stockParProduit[nomProd]=fin;
-} else {
-  fin = iniInput + ent - ven + ret;
-  stockSansNom+=fin;
-}
-let txtFin=fin+"";
-if(fin==0) txtFin+=" ÉPUISÉ !";
-else if(fin<0) txtFin+=" ⚠️ MANQUE !";
-else if(fin<=2) txtFin+=" Bientôt fini !";
-tr.querySelector('.fin').innerText=txtFin;
-if(fin<=2 && nomProd) alertes.push(nomProd+" : il reste "+fin+" !");
-let dette=tr.querySelector('.dette').value=="1" ? pv : 0;
-let dateOpEl=tr.querySelector('.dateOp');
-let dateOp=dateOpEl && dateOpEl.value ? dateOpEl.value : dateAujourdhuiISO();
-if(nomProd) listeProduits.add(nomProd);
-totBen+=ben; totDette+=dette; totRet+=ret; nb++;
-if(nomProd){
-  if(!parProduit[nomProd]) parProduit[nomProd]={nb:0,vente:0,ben:0,dette:0,stock:0};
-  parProduit[nomProd].nb++; parProduit[nomProd].vente+=pv; parProduit[nomProd].ben+=ben; parProduit[nomProd].dette+=dette;
-  parProduit[nomProd].stock=fin;
-  if(!graphProduit[nomProd]) graphProduit[nomProd]={vente:0,ben:0,dette:0};
-  graphProduit[nomProd].vente+=pv; graphProduit[nomProd].ben+=ben; graphProduit[nomProd].dette+=dette;
-}
-if(!graphJour[dateOp]) graphJour[dateOp]={vente:0,ben:0,dette:0};
-graphJour[dateOp].vente+=pv; graphJour[dateOp].ben+=ben; graphJour[dateOp].dette+=dette;
-let cleSem=lundiDeLaSemaine(dateOp);
-if(!graphSemaine[cleSem]) graphSemaine[cleSem]={vente:0,ben:0,dette:0};
-graphSemaine[cleSem].vente+=pv; graphSemaine[cleSem].ben+=ben; graphSemaine[cleSem].dette+=dette;
-let cleMois=dateOp.substring(0,7);
-if(!graphMois[cleMois]) graphMois[cleMois]={vente:0,ben:0,dette:0};
-graphMois[cleMois].vente+=pv; graphMois[cleMois].ben+=ben; graphMois[cleMois].dette+=dette;
-if(dateOp===filtre){ bJourBen+=ben; bJourVente+=pv; bJourNb++; bJourDette+=dette; }
-if(dateOp>=lundi && dateOp<=dimanche){ bSemBen+=ben; bSemVente+=pv; bSemNb++; bSemDette+=dette; }
-if(dateOp.substring(0,7)===moisFiltre){ bMoisBen+=ben; bMoisVente+=pv; bMoisNb++; bMoisDette+=dette; }
-if(dateOp.substring(0,4)===anneeFiltre){ bAnneeBen+=ben; bAnneeVente+=pv; bAnneeNb++; bAnneeDette+=dette; }
-});
-let totStock=stockSansNom;
-Object.keys(stockParProduit).forEach(k=>{ totStock+=stockParProduit[k]; });
-let selProd=document.getElementById('filtreProduit');
-let choixAvant=selProd ? selProd.value : "TOUS";
-if(selProd){
-  selProd.innerHTML='<option value="TOUS">TOUS LES PRODUITS</option>';
-  listeProduits.forEach(p=>{ let o=document.createElement('option'); o.value=p; o.text=p; selProd.appendChild(o); });
-  selProd.value=choixAvant;
-}
-document.getElementById('bilan').innerText="Bilan KKF : Ventes : "+nb+" | Bénéfice Total : "+totBen+" F | Dette Totale : "+totDette+" F | Stock Final Total (vrai) : "+totStock+" | Retours : "+totRet;
-document.getElementById('msgDette').innerText=totDette>0 ? "⚠️ On te doit "+totDette+" F ! Clique RAPPELER." : "Aucune dette pour le moment ✅";
-let alerteDiv=document.getElementById('alerteStock');
-if(alerteDiv){
-  if(alertes.length>0){ alerteDiv.style.display='block'; alerteDiv.innerText="⚠️ ALERTE STOCK : "+alertes.join(" | ")+" - Pense à acheter de nouveau !"; }
-  else { alerteDiv.style.display='none'; }
-}
-if(document.getElementById('bilanJour')) document.getElementById('bilanJour').innerHTML="📅 <b>BILAN DU JOUR - "+filtre+"</b><br>Ventes : "+bJourNb+" | Total Ventes : "+bJourVente+" "+monnaie+" | Bénéfice : <b>"+bJourBen+" "+monnaie+"</b> | Dette : "+bJourDette+" "+monnaie;
-if(document.getElementById('bilanSemaine')) document.getElementById('bilanSemaine').innerHTML="📆 <b>BILAN DE LA SEMAINE - Lundi "+lundi+" au Dimanche "+dimanche+"</b><br>Ventes : "+bSemNb+" | Total Ventes : "+bSemVente+" "+monnaie+" | Bénéfice : <b>"+bSemBen+" "+monnaie+"</b> | Dette : "+bSemDette+" "+monnaie;
-if(document.getElementById('bilanMois')) document.getElementById('bilanMois').innerHTML="📆 <b>BILAN DU MOIS - "+moisFiltre+"</b><br>Ventes : "+bMoisNb+" | Total Ventes : "+bMoisVente+" "+monnaie+" | Bénéfice : <b>"+bMoisBen+" "+monnaie+"</b> | Dette : "+bMoisDette+" "+monnaie;
-if(document.getElementById('bilanAnnee')) document.getElementById('bilanAnnee').innerHTML="📅 <b>BILAN DE FIN D'ANNÉE - "+anneeFiltre+"</b><br>Ventes : "+bAnneeNb+" | Total Ventes : "+bAnneeVente+" "+monnaie+" | Bénéfice : <b>"+bAnneeBen+" "+monnaie+"</b> | Dette : "+bAnneeDette+" "+monnaie;
-let divProd=document.getElementById('bilanProduit');
-if(divProd){
-  let keys=Object.keys(parProduit);
-  if(keys.length===0) divProd.innerHTML="Aucun produit pour le moment - Écris le nom du produit en haut de chaque ligne.";
-  else {
-    let html="";
-    keys.sort((a,b)=>parProduit[b].ben-parProduit[a].ben);
-    keys.forEach(k=>{
-      if(choixAvant!=="TOUS" && k!==choixAvant) return;
-      let p=parProduit[k];
-      html+='<div class="bilan-produit-ligne">📦 <b>'+k+'</b> — Ventes : '+p.nb+' | Total : '+p.vente+' '+monnaie+' | <b>Bénéfice : '+p.ben+' '+monnaie+'</b> | Dette : '+p.dette+' '+monnaie+' | <b>Stock Final : '+p.stock+'</b></div>';
-    });
-    if(!html) html="Aucune vente pour ce produit.";
-    divProd.innerHTML=html;
-  }
-}
-if(document.getElementById('bilanDetail')) document.getElementById('bilanDetail').innerHTML="Détail automatique : Stock Final = Stock d'avant + Entrée - Vendu + Retour. Change Entrée / Vendu / Retour, le Stock Final change tout seul. ✅ Semaine = Lundi au Dimanche.";
-let donneesGraph=[];
-if(typeGraphique==='jour'){ donneesGraph=Object.keys(graphJour).sort().map(k=>({label:k.substring(5), vente:graphJour[k].vente, ben:graphJour[k].ben, dette:graphJour[k].dette})); }
-else if(typeGraphique==='semaine'){ donneesGraph=Object.keys(graphSemaine).sort().map(k=>({label:"Sem. "+k.substring(5), vente:graphSemaine[k].vente, ben:graphSemaine[k].ben, dette:graphSemaine[k].dette})); }
-else if(typeGraphique==='mois'){ donneesGraph=Object.keys(graphMois).sort().map(k=>({label:k, vente:graphMois[k].vente, ben:graphMois[k].ben, dette:graphMois[k].dette})); }
-else if(typeGraphique==='produit'){ donneesGraph=Object.keys(graphProduit).sort((a,b)=>graphProduit[b].ben-graphProduit[a].ben).map(k=>({label:k, vente:graphProduit[k].vente, ben:graphProduit[k].ben, dette:graphProduit[k].dette})); }
-dessinerGraphique(donneesGraph, monnaie);
-surveillerJournal();
-sauvegarderAutoSilencieux();
-majRecu();
-}
-function partagerBilanWhatsApp(){
-  let txt="BILAN KKF BUSINESS - "+(document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF")+"%0A"+document.getElementById('bilanJour').innerText+"%0A"+document.getElementById('bilanSemaine').innerText+"%0A"+document.getElementById('bilanMois').innerText+"%0A"+document.getElementById('bilanAnnee').innerText+"%0A"+document.getElementById('bilanProduit').innerText;
-  window.open("https://wa.me/?text="+txt,"_blank");
-}
-function sauvegarder(){sauvegarderAutoSilencieux();try{localStorage.setItem('kkf',document.getElementById('tableau').innerHTML);}catch(e){} alert("Sauvegardé dans ton téléphone, même sans internet ✅ Tout restera quand tu rouvres.");}
-function texteRecu(){
-  return "RECU DE GARANTIE - "+document.getElementById('recuNomSociete').innerText+" | Tel: "+document.getElementById('recuNumSociete').innerText+" | Client: "+document.getElementById('recuClient').innerText+" | Produit: "+document.getElementById('recuProduit').innerText+" | Montant: "+document.getElementById('recuMontant').innerText+" | Date: "+document.getElementById('recuDate').innerText+" Heure: "+document.getElementById('recuHeure').innerText+" | Garantie jusqu'a: "+document.getElementById('recuFinGarantie').innerText+" | Signature Vendeur: | Merci de votre confiance, "+document.getElementById('recuMerciClient').innerText+" !";
-}
-function partagerWhatsApp(){let txt=encodeURIComponent(texteRecu()); window.open("https://wa.me/?text="+txt,"_blank");}
-function partagerAutre(){let txt=texteRecu(); if(navigator.share){navigator.share({title:'Reçu de Garantie',text:txt}).catch(()=>{});} else {navigator.clipboard.writeText(txt); alert("Reçu copié ! Colle-le où tu veux : WhatsApp, Facebook, SMS...");}}
-let modeActuel="nuit";
-function appliquerMode(mode){
-  modeActuel=mode;
-  document.body.classList.remove('mode-jour','mode-nuit');
-  document.body.classList.add('mode-'+mode);
-  let btn=document.getElementById('btnMode');
-  if(btn){
-    if(mode=="jour") btn.innerText="☀️ MODE JOUR - Clique pour NUIT 🌙";
-    else btn.innerText="🌙 MODE NUIT - Clique pour JOUR ☀️";
-  }
-  try{localStorage.setItem('kkf_mode',mode);}catch(e){}
-}
-function changerMode(){
-  if(modeActuel=="nuit") appliquerMode("jour");
-  else appliquerMode("nuit");
-}
-function modeAuto(){
-  let heure=new Date().getHours();
-  if(heure>=6 && heure<18) appliquerMode("jour");
-  else appliquerMode("nuit");
-}
-let modeSauve=null;
-try{modeSauve=localStorage.getItem('kkf_mode');}catch(e){}
-let journalKKF=[];
-try{ journalKKF=JSON.parse(localStorage.getItem('kkf_journal')||'[]'); }catch(e){ journalKKF=[]; }
+function changerGraphique(type){typeGraphique=type;['jour','semaine','mois','produit'].forEach(t=>{let b=document.getElementById('btnGraph'+t.charAt(0).toUpperCase()+t.slice(1));if(b)b.classList.toggle('actif',t===type);});calcul();}
+function dessinerGraphique(donnees,monnaie){let canvas=document.getElementById('graphique');if(!canvas)return;let ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);let txt=document.getElementById('graphiqueTexte');if(!donnees||donnees.length===0){ctx.fillStyle="#000";ctx.font="bold 16px Arial";ctx.textAlign="center";ctx.fillText("Ajoute une vente pour voir ton graphique 📈",350,160);if(txt)txt.innerText="Aucune vente pour le moment.";return;}let max=0;donnees.forEach(d=>{max=Math.max(max,d.vente,d.ben,d.dette);});if(max===0)max=1;let margeBas=55,margeHaut=30,margeGauche=10;let zoneH=canvas.height-margeBas-margeHaut;let largeurGroupe=(canvas.width-margeGauche*2)/donnees.length;let largeurBarre=Math.max(8,Math.min(28,(largeurGroupe-12)/3));ctx.strokeStyle="#000";ctx.beginPath();ctx.moveTo(10,canvas.height-margeBas);ctx.lineTo(canvas.width-10,canvas.height-margeBas);ctx.stroke();donnees.forEach((d,i)=>{let x0=margeGauche+i*largeurGroupe+6;let yBase=canvas.height-margeBas;let barres=[{v:d.vente,c:"#FFC107"},{v:d.ben,c:"#2E7D32"},{v:d.dette,c:"#D32F2F"}];barres.forEach((b,bi)=>{let h=(b.v/max)*zoneH;let x=x0+bi*(largeurBarre+2);ctx.fillStyle=b.c;ctx.fillRect(x,yBase-h,largeurBarre,h);if(b.v>0){ctx.fillStyle="#000";ctx.font="bold 11px Arial";ctx.textAlign="center";ctx.fillText(b.v,x+largeurBarre/2,yBase-h-4);}});ctx.fillStyle="#000";ctx.font="bold 11px Arial";ctx.textAlign="center";let label=d.label.length>12?d.label.substring(0,12):d.label;ctx.fillText(label,x0+largeurGroupe/2-6,canvas.height-35);ctx.font="10px Arial";ctx.fillStyle="#555";ctx.fillText("B:"+d.ben,x0+largeurGroupe/2-6,canvas.height-18);});if(txt){let totalBen=donnees.reduce((s,d)=>s+d.ben,0);txt.innerText="Total Bénéfice sur ce graphique : "+totalBen+" "+monnaie+" ✅ | 🟡 Vente  🟢 Bénéfice  🔴 Dette";}}
+function partagerGraphiqueWhatsApp(){let canvas=document.getElementById('graphique');try{let url=canvas.toDataURL("image/png");let a=document.createElement('a');a.href=url;a.download="graphique-KKF.png";a.click();alert("Graphique téléchargé en photo 📸 ! Maintenant envoie la photo sur WhatsApp.");}catch(e){alert("Prends une capture d'écran du graphique et envoie-la sur WhatsApp 📸");}}
+function supprimerLigne(btn){if(!confirm("Supprimer cette ligne ?"))return;let tr=btn.closest('tr');if(tr)tr.remove();calcul();}
+function ajouterLigne(){let tr=document.createElement('tr');let today=dateAujourdhuiISO();tr.innerHTML=`<td><input class="nomProduit" placeholder="Ex: Mixeur" oninput="majRecu();calcul()"><br><input type="date" class="dateOp" value="${today}" onchange="calcul()" style="font-size:12px"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro" oninput="majRecu()"></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1" data-motif="Cassé">Retourné ↩️ Cassé</option><option value="1" data-motif="Ne marche pas">Retourné ↩️ Ne marche pas</option><option value="1" data-motif="Changé d avis">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td><button onclick="ouvrirSignatureLigne(this)">✍️ Signer avec doigt</button></td><td><button onclick="supprimerLigne(this)" class="btn-danger">🗑️ Supprimer</button></td>`;document.getElementById('tableau').appendChild(tr);calcul();majRecu();}
+function calcul(){let totBen=0,totDette=0,nb=0,totRet=0;let monnaie=document.getElementById('pays').value.split('|')[1]||"F";let filtre=document.getElementById('filtreDate')?document.getElementById('filtreDate').value:dateAujourdhuiISO();if(!filtre)filtre=dateAujourdhuiISO();let moisFiltre=filtre.substring(0,7);let anneeFiltre=filtre.substring(0,4);let lundi=lundiDeLaSemaine(filtre);let dimanche=dimancheDeLaSemaine(filtre);let bJourBen=0,bJourVente=0,bJourNb=0,bJourDette=0;let bSemBen=0,bSemVente=0,bSemNb=0,bSemDette=0;let bMoisBen=0,bMoisVente=0,bMoisNb=0,bMoisDette=0;let bAnneeBen=0,bAnneeVente=0,bAnneeNb=0,bAnneeDette=0;let parProduit={};let listeProduits=new Set();let graphJour={},graphSemaine={},graphMois={},graphProduit={};let stockParProduit={};let stockSansNom=0;let alertes=[];document.querySelectorAll('#tableau tr').forEach(tr=>{let pa=+tr.querySelector('.pa').value||0;let pv=+tr.querySelector('.pv').value||0;let ben=pv-pa;tr.querySelector('.ben').innerText=ben;let iniInput=+tr.querySelector('.ini').value||0;let ent=+tr.querySelector('.ent').value||0;let ven=+tr.querySelector('.ven').value||0;let retSelect=tr.querySelector('.ret');let ret=retSelect?(+retSelect.value||0):0;if(ret>1)ret=1;let nomEl=tr.querySelector('.nomProduit');let nomProd=nomEl&&nomEl.value?nomEl.value.trim():"";let fin=0;if(nomProd){let stockAvant=(nomProd in stockParProduit)?stockParProduit[nomProd]:iniInput;fin=stockAvant+ent-ven+ret;stockParProduit[nomProd]=fin;}else{fin=iniInput+ent-ven+ret;stockSansNom+=fin;}let txtFin=fin+"";if(fin==0)txtFin+=" ÉPUISÉ !";else if(fin<0)txtFin+=" ⚠️ MANQUE !";else if(fin<=2)txtFin+=" Bientôt fini !";tr.querySelector('.fin').innerText=txtFin;if(fin<=2&&nomProd)alertes.push(nomProd+" : il reste "+fin+" !");let dette=tr.querySelector('.dette').value=="1"?pv:0;let dateOpEl=tr.querySelector('.dateOp');let dateOp=dateOpEl&&dateOpEl.value?dateOpEl.value:dateAujourdhuiISO();if(nomProd)listeProduits.add(nomProd);totBen+=ben;totDette+=dette;totRet+=ret;nb++;if(nomProd){if(!parProduit[nomProd])parProduit[nomProd]={nb:0,vente:0,ben:0,dette:0,stock:0};parProduit[nomProd].nb++;parProduit[nomProd].vente+=pv;parProduit[nomProd].ben+=ben;parProduit[nomProd].dette+=dette;parProduit[nomProd].stock=fin;if(!graphProduit[nomProd])graphProduit[nomProd]={vente:0,ben:0,dette:0};graphProduit[nomProd].vente+=pv;graphProduit[nomProd].ben+=ben;graphProduit[nomProd].dette+=dette;}if(!graphJour[dateOp])graphJour[dateOp]={vente:0,ben:0,dette:0};graphJour[dateOp].vente+=pv;graphJour[dateOp].ben+=ben;graphJour[dateOp].dette+=dette;let cleSem=lundiDeLaSemaine(dateOp);if(!graphSemaine[cleSem])graphSemaine[cleSem]={vente:0,ben:0,dette:0};graphSemaine[cleSem].vente+=pv;graphSemaine[cleSem].ben+=ben;graphSemaine[cleSem].dette+=dette;let cleMois=dateOp.substring(0,7);if(!graphMois[cleMois])graphMois[cleMois]={vente:0,ben:0,dette:0};graphMois[cleMois].vente+=pv;graphMois[cleMois].ben+=ben;graphMois[cleMois].dette+=dette;if(dateOp===filtre){bJourBen+=ben;bJourVente+=pv;bJourNb++;bJourDette+=dette;}if(dateOp>=lundi&&dateOp<=dimanche){bSemBen+=ben;bSemVente+=pv;bSemNb++;bSemDette+=dette;}if(dateOp.substring(0,7)===moisFiltre){bMoisBen+=ben;bMoisVente+=pv;bMoisNb++;bMoisDette+=dette;}if(dateOp.substring(0,4)===anneeFiltre){bAnneeBen+=ben;bAnneeVente+=pv;bAnneeNb++;bAnneeDette+=dette;}});let totStock=stockSansNom;Object.keys(stockParProduit).forEach(k=>{totStock+=stockParProduit[k];});let selProd=document.getElementById('filtreProduit');let choixAvant=selProd?selProd.value:"TOUS";if(selProd){selProd.innerHTML='<option value="TOUS">TOUS LES PRODUITS</option>';listeProduits.forEach(p=>{let o=document.createElement('option');o.value=p;o.text=p;selProd.appendChild(o);});selProd.value=choixAvant;}document.getElementById('bilan').innerText="Bilan KKF : Ventes : "+nb+" | Bénéfice Total : "+totBen+" F | Dette Totale : "+totDette+" F | Stock Final Total (vrai) : "+totStock+" | Retours : "+totRet;document.getElementById('msgDette').innerText=totDette>0?"⚠️ On te doit "+totDette+" F ! Clique RAPPELER.":"Aucune dette pour le moment ✅";let alerteDiv=document.getElementById('alerteStock');if(alerteDiv){if(alertes.length>0){alerteDiv.style.display='block';alerteDiv.innerText="⚠️ ALERTE STOCK : "+alertes.join(" | ")+" - Pense à acheter de nouveau !";}else{alerteDiv.style.display='none';}}if(document.getElementById('bilanJour'))document.getElementById('bilanJour').innerHTML="📅 <b>BILAN DU JOUR - "+filtre+"</b><br>Ventes : "+bJourNb+" | Total Ventes : "+bJourVente+" "+monnaie+" | Bénéfice : <b>"+bJourBen+" "+monnaie+"</b> | Dette : "+bJourDette+" "+monnaie;if(document.getElementById('bilanSemaine'))document.getElementById('bilanSemaine').innerHTML="📆 <b>BILAN DE LA SEMAINE - Lundi "+lundi+" au Dimanche "+dimanche+"</b><br>Ventes : "+bSemNb+" | Total Ventes : "+bSemVente+" "+monnaie+" | Bénéfice : <b>"+bSemBen+" "+monnaie+"</b> | Dette : "+bSemDette+" "+monnaie;if(document.getElementById('bilanMois'))document.getElementById('bilanMois').innerHTML="📆 <b>BILAN DU MOIS - "+moisFiltre+"</b><br>Ventes : "+bMoisNb+" | Total Ventes : "+bMoisVente+" "+monnaie+" | Bénéfice : <b>"+bMoisBen+" "+monnaie+"</b> | Dette : "+bMoisDette+" "+monnaie;if(document.getElementById('bilanAnnee'))document.getElementById('bilanAnnee').innerHTML="📅 <b>BILAN DE FIN D'ANNÉE - "+anneeFiltre+"</b><br>Ventes : "+bAnneeNb+" | Total Ventes : "+bAnneeVente+" "+monnaie+" | Bénéfice : <b>"+bAnneeBen+" "+monnaie+"</b> | Dette : "+bAnneeDette+" "+monnaie;let divProd=document.getElementById('bilanProduit');if(divProd){let keys=Object.keys(parProduit);if(keys.length===0)divProd.innerHTML="Aucun produit pour le moment - Écris le nom du produit en haut de chaque ligne.";else{let html="";keys.sort((a,b)=>parProduit[b].ben-parProduit[a].ben);keys.forEach(k=>{if(choixAvant!=="TOUS"&&k!==choixAvant)return;let p=parProduit[k];html+='<div class="bilan-produit-ligne">📦 <b>'+k+'</b> — Ventes : '+p.nb+' | Total : '+p.vente+' '+monnaie+' | <b>Bénéfice : '+p.ben+' '+monnaie+'</b> | Dette : '+p.dette+' '+monnaie+' | <b>Stock Final : '+p.stock+'</b></div>';});if(!html)html="Aucune vente pour ce produit.";divProd.innerHTML=html;}}if(document.getElementById('bilanDetail'))document.getElementById('bilanDetail').innerHTML="Détail automatique : Stock Final = Stock d'avant + Entrée - Vendu + Retour. Change Entrée / Vendu / Retour, le Stock Final change tout seul. ✅ Semaine = Lundi au Dimanche.";let donneesGraph=[];if(typeGraphique==='jour'){donneesGraph=Object.keys(graphJour).sort().map(k=>({label:k.substring(5),vente:graphJour[k].vente,ben:graphJour[k].ben,dette:graphJour[k].dette}));}else if(typeGraphique==='semaine'){donneesGraph=Object.keys(graphSemaine).sort().map(k=>({label:"Sem. "+k.substring(5),vente:graphSemaine[k].vente,ben:graphSemaine[k].ben,dette:graphSemaine[k].dette}));}else if(typeGraphique==='mois'){donneesGraph=Object.keys(graphMois).sort().map(k=>({label:k,vente:graphMois[k].vente,ben:graphMois[k].ben,dette:graphMois[k].dette}));}else if(typeGraphique==='produit'){donneesGraph=Object.keys(graphProduit).sort((a,b)=>graphProduit[b].ben-graphProduit[a].ben).map(k=>({label:k,vente:graphProduit[k].vente,ben:graphProduit[k].ben,dette:graphProduit[k].dette}));}dessinerGraphique(donneesGraph,monnaie);surveillerJournal();sauvegarderAutoSilencieux();majRecu();}
+function partagerBilanWhatsApp(){let txt="BILAN KKF BUSINESS - "+(document.getElementById('recuNomSociete')?document.getElementById('recuNomSociete').innerText:"KKF")+"%0A"+document.getElementById('bilanJour').innerText+"%0A"+document.getElementById('bilanSemaine').innerText+"%0A"+document.getElementById('bilanMois').innerText+"%0A"+document.getElementById('bilanAnnee').innerText+"%0A"+document.getElementById('bilanProduit').innerText;window.open("https://wa.me/?text="+txt,"_blank");}
+function sauvegarder(){sauvegarderAutoSilencieux();try{localStorage.setItem('kkf',document.getElementById('tableau').innerHTML);}catch(e){}alert("Sauvegardé dans ton téléphone, même sans internet ✅ Tout restera quand tu rouvres.");}
+function texteRecu(){return "RECU DE GARANTIE - "+document.getElementById('recuNomSociete').innerText+" | Tel: "+document.getElementById('recuNumSociete').innerText+" | Client: "+document.getElementById('recuClient').innerText+" | Produit: "+document.getElementById('recuProduit').innerText+" | Montant: "+document.getElementById('recuMontant').innerText+" | Date: "+document.getElementById('recuDate').innerText+" Heure: "+document.getElementById('recuHeure').innerText+" | Garantie jusqu'a: "+document.getElementById('recuFinGarantie').innerText+" | Signature Vendeur: | Merci de votre confiance, "+document.getElementById('recuMerciClient').innerText+" !";}
+function partagerWhatsApp(){let txt=encodeURIComponent(texteRecu());window.open("https://wa.me/?text="+txt,"_blank");}
+function partagerAutre(){let txt=texteRecu();if(navigator.share){navigator.share({title:'Reçu de Garantie',text:txt}).catch(()=>{});}else{navigator.clipboard.writeText(txt);alert("Reçu copié ! Colle-le où tu veux : WhatsApp, Facebook, SMS...");}}
+let modeActuel="nuit";let modeManuel=false;
+function appliquerMode(mode){modeActuel=mode;document.body.classList.remove('mode-jour','mode-nuit');document.body.classList.add('mode-'+mode);let btn=document.getElementById('btnMode');if(btn){if(mode=="jour")btn.innerText="☀️ MODE JOUR - Clique pour NUIT 🌙";else btn.innerText="🌙 MODE NUIT - Clique pour JOUR ☀️";}try{localStorage.setItem('kkf_mode',mode);}catch(e){}}
+function changerModeManuel(){modeManuel=true;let info=document.getElementById('infoModeAuto');if(info)info.innerText="Mode MANUEL - Clique sur REMETTRE AUTO pour revenir en auto";if(modeActuel=="nuit")appliquerMode("jour");else appliquerMode("nuit");}
+function activerModeAuto(){modeManuel=false;let info=document.getElementById('infoModeAuto');if(info)info.innerText="Mode AUTO : Jour 6h-18h, Nuit 18h-6h";modeAuto();}
+function modeAuto(){if(modeManuel)return;let heure=new Date().getHours();if(heure>=6&&heure<18)appliquerMode("jour");else appliquerMode("nuit");}
+let modeSauve=null;try{modeSauve=localStorage.getItem('kkf_mode');}catch(e){}
+let journalKKF=[];try{journalKKF=JSON.parse(localStorage.getItem('kkf_journal')||'[]');}catch(e){journalKKF=[];}
 let dernierEtatLignes={};
-function ajouterJournal(type, produit, detail, montant){
-  let now=new Date();
-  let heure=now.toLocaleDateString('fr-FR')+' à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  journalKKF.unshift({type:type, produit:produit||'-', detail:detail||'', montant:montant||'', heure:heure});
-  if(journalKKF.length>500) journalKKF=journalKKF.slice(0,500);
-  try{ localStorage.setItem('kkf_journal', JSON.stringify(journalKKF)); }catch(e){}
-  afficherJournal();
-}
-function afficherJournal(){
-  let div=document.getElementById('listeJournal'); if(!div) return;
-  let filtre=document.getElementById('filtreJournal') ? document.getElementById('filtreJournal').value : 'TOUS';
-  let liste=journalKKF.filter(j=> filtre=='TOUS' || j.type==filtre);
-  if(liste.length==0){ div.innerHTML="Aucune opération pour ce filtre."; return; }
-  let html="";
-  liste.slice(0,100).forEach(j=>{
-    let badge=j.type=='ENTREE'?'badge-entree':j.type=='VENTE'?'badge-vente':j.type=='RETOUR'?'badge-retour':j.type=='DETTE'?'badge-dette':'badge-systeme';
-    html+='<div class="journal-ligne"><span class="'+badge+'">'+j.type+'</span> <b>'+j.heure+'</b> - <b>'+j.produit+'</b> : '+j.detail+' <b>'+j.montant+'</b></div>';
-  });
-  div.innerHTML=html;
-}
-function partagerJournalWhatsApp(){
-  let lignes=[];
-  journalKKF.slice(0,50).forEach(j=>{ lignes.push(j.heure+" | "+j.type+" | "+j.produit+" | "+j.detail+" "+j.montant); });
-  let txt="📒 JOURNAL KKF BUSINESS\n"+lignes.join("\n");
-  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
-}
-function effacerJournal(){
-  if(!confirm("Effacer tout le journal ?")) return;
-  journalKKF=[]; try{localStorage.removeItem('kkf_journal');}catch(e){}
-  afficherJournal();
-}
-function surveillerJournal(){
-  if(enChargement) return;
-  let lignes=document.querySelectorAll('#tableau tr');
-  lignes.forEach((tr, idx)=>{
-    let nom=(tr.querySelector('.nomProduit')&&tr.querySelector('.nomProduit').value)||"Produit "+(idx+1);
-    let ent=+(tr.querySelector('.ent')?.value||0);
-    let ven=+(tr.querySelector('.ven')?.value||0);
-    let ret=+(tr.querySelector('.ret')?.value||0);
-    let dette=tr.querySelector('.dette')?.value||"0";
-    let pv=+(tr.querySelector('.pv')?.value||0);
-    let monnaie=document.getElementById('pays').value.split('|')[1]||"F";
-    let cle="ligne"+idx;
-    let ancien=dernierEtatLignes[cle]||{ent:0,ven:0,ret:0,dette:"0"};
-    if(ent!=ancien.ent && ent>ancien.ent) ajouterJournal('ENTREE', nom, 'Entrée stock +'+(ent-ancien.ent), '');
-    if(ven!=ancien.ven && ven>ancien.ven) ajouterJournal('VENTE', nom, 'Vente +'+(ven-ancien.ven)+' x '+pv+' '+monnaie, (ven-ancien.ven)*pv+' '+monnaie);
-    if(ret!=ancien.ret && ret>ancien.ret) ajouterJournal('RETOUR', nom, 'Retour +'+(ret-ancien.ret), '');
-    if(dette!=ancien.dette && dette=="1") ajouterJournal('DETTE', nom, 'Client en dette - non payé', pv+' '+monnaie);
-    dernierEtatLignes[cle]={ent:ent,ven:ven,ret:ret,dette:dette};
-  });
-}
-let boutonSignatureActuel=null;
-let signatureEnCours=false, dernierX=0, dernierY=0;
-function preparerCanvasSignature(canvas){
-  if(!canvas) return;
-  let ctx=canvas.getContext('2d');
-  ctx.strokeStyle="#000"; ctx.lineWidth=2.5; ctx.lineCap="round"; ctx.lineJoin="round";
-  function pos(e){
-    let r=canvas.getBoundingClientRect();
-    let t=e.touches ? e.touches[0] : e;
-    return {x:(t.clientX-r.left)*(canvas.width/r.width), y:(t.clientY-r.top)*(canvas.height/r.height)};
-  }
-  function debut(e){ e.preventDefault(); signatureEnCours=true; let p=pos(e); dernierX=p.x; dernierY=p.y; }
-  function bouge(e){ if(!signatureEnCours) return; e.preventDefault(); let p=pos(e); ctx.beginPath(); ctx.moveTo(dernierX,dernierY); ctx.lineTo(p.x,p.y); ctx.stroke(); dernierX=p.x; dernierY=p.y; }
-  function fin(e){ signatureEnCours=false; }
-  canvas.addEventListener('mousedown', debut);
-  canvas.addEventListener('mousemove', bouge);
-  canvas.addEventListener('mouseup', fin);
-  canvas.addEventListener('mouseleave', fin);
-  canvas.addEventListener('touchstart', debut, {passive:false});
-  canvas.addEventListener('touchmove', bouge, {passive:false});
-  canvas.addEventListener('touchend', fin);
-}
-function effacerPadSignature(){
-  let c=document.getElementById('padSignature'); c.getContext('2d').clearRect(0,0,c.width,c.height);
-  document.getElementById('signatureValidee').style.display='none';
-  sauvegarderAutoSilencieux();
-}
-function validerPadSignature(){
-  let c=document.getElementById('padSignature');
-  let img=document.getElementById('signatureValidee');
-  img.src=c.toDataURL("image/png"); img.style.display='block';
-  ajouterJournal('SYSTEME','Signature','Vendeur a signé le reçu avec le doigt','');
-  sauvegarderAutoSilencieux();
-  alert("Signature validée ✅");
-}
-function ouvrirSignatureLigne(btn){
-  boutonSignatureActuel=btn;
-  let c=document.getElementById('canvasSignatureLigne');
-  c.getContext('2d').clearRect(0,0,c.width,c.height);
-  document.getElementById('modalSignature').style.display='flex';
-}
-function effacerSignatureLigne(){
-  let c=document.getElementById('canvasSignatureLigne'); c.getContext('2d').clearRect(0,0,c.width,c.height);
-}
-function validerSignatureLigne(){
-  if(!boutonSignatureActuel) return;
-  let c=document.getElementById('canvasSignatureLigne');
-  let url=c.toDataURL("image/png");
-  let parent=boutonSignatureActuel.parentElement;
-  parent.innerHTML='<img src="'+url+'" class="signature-img"><br><button onclick="ouvrirSignatureLigne(this)">✍️ Re-signer</button>';
-  ajouterJournal('SYSTEME','Signature','Signature doigt validée sur une ligne','');
-  fermerSignatureLigne();
-  sauvegarderAutoSilencieux();
-}
-function fermerSignatureLigne(){ document.getElementById('modalSignature').style.display='none'; }
-
-function nettoyerPourExcel(txt){
-  if(txt==null) return "";
-  return String(txt).replace(/"/g,'""').replace(/\n/g,' ').replace(/\r/g,' ').trim();
-}
-function telechargerExcel(nomFichier, contenuCSV){
-  let blob=new Blob(["\uFEFF"+contenuCSV], {type:"application/vnd.ms-excel;charset=utf-8;"});
-  let a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=nomFichier;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-}
-function exporterExcel(){
-  let nom=document.getElementById('nomSociete') ? (document.getElementById('nomSociete').value || "KKF") : "KKF";
-  let monnaie=document.getElementById('pays').value.split('|')[1] || "F";
-  let now=new Date();
-  let dateFichier=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,'0')+"-"+String(now.getDate()).padStart(2,'0');
-  let csv="";
-  csv+="KKF BUSINESS - "+nettoyerPourExcel(nom)+"\n";
-  csv+="Exporte le : "+now.toLocaleDateString('fr-FR')+" a "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+"\n";
-  csv+=nettoyerPourExcel(document.getElementById('bilan').innerText)+"\n\n";
-  csv+="VENTES / STOCK\n";
-  csv+="Produit;Date;Client / Tel;Prix Achat;Prix Vente;Benefice;Stock Initial;Entree;Vendu;Retour;Stock Final;Dette;Signature\n";
-  document.querySelectorAll('#tableau tr').forEach(tr=>{
-    let inputs=tr.querySelectorAll('input');
-    let produit=inputs[0] ? inputs[0].value : "";
-    let dateOp=inputs[2] ? inputs[2].value : "";
-    let client=inputs[1] ? inputs[1].value : "";
-    let pa=tr.querySelector('.pa') ? tr.querySelector('.pa').value : "";
-    let pv=tr.querySelector('.pv') ? tr.querySelector('.pv').value : "";
-    let ben=tr.querySelector('.ben') ? tr.querySelector('.ben').innerText : "";
-    let ini=tr.querySelector('.ini') ? tr.querySelector('.ini').value : "";
-    let ent=tr.querySelector('.ent') ? tr.querySelector('.ent').value : "";
-    let ven=tr.querySelector('.ven') ? tr.querySelector('.ven').value : "";
-    let ret=tr.querySelector('.ret') ? tr.querySelector('.ret').value : "";
-    let fin=tr.querySelector('.fin') ? tr.querySelector('.fin').innerText : "";
-    let dette=tr.querySelector('.dette') ? (tr.querySelector('.dette').value=="1" ? "Dette" : "Paye") : "";
-    let sig=tr.querySelector('img') ? "Signe" : "Pas signe";
-    csv+=[produit,dateOp,client,pa,pv,ben,ini,ent,ven,ret,fin,dette,sig].map(nettoyerPourExcel).join(";")+"\n";
-  });
-  csv+="\nBILAN\n";
-  csv+="Bilan Jour;"+nettoyerPourExcel(document.getElementById('bilanJour').innerText)+"\n";
-  csv+="Bilan Semaine;"+nettoyerPourExcel(document.getElementById('bilanSemaine').innerText)+"\n";
-  csv+="Bilan Mois;"+nettoyerPourExcel(document.getElementById('bilanMois').innerText)+"\n";
-  csv+="Bilan Annee;"+nettoyerPourExcel(document.getElementById('bilanAnnee').innerText)+"\n";
-  csv+="\nJOURNAL AUTOMATIQUE\n";
-  csv+="Heure;Type;Produit;Detail;Montant\n";
-  journalKKF.forEach(j=>{
-    csv+=[j.heure,j.type,j.produit,j.detail,j.montant].map(nettoyerPourExcel).join(";")+"\n";
-  });
-  telechargerExcel("KKF-BUSINESS-"+dateFichier+".xls", csv);
-  ajouterJournal('SYSTEME','Export Excel','Exportation vers Excel reussie','');
-  alert("Excel téléchargé ✅ Ouvre-le avec Excel ou Google Sheets");
-}
-function exporterJournalExcel(){
-  let now=new Date();
-  let dateFichier=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,'0')+"-"+String(now.getDate()).padStart(2,'0');
-  let csv="JOURNAL KKF BUSINESS\n";
-  csv+="Exporte le : "+now.toLocaleDateString('fr-FR')+" a "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+"\n\n";
-  csv+="Heure;Type;Produit;Detail;Montant\n";
-  journalKKF.forEach(j=>{
-    csv+=[j.heure,j.type,j.produit,j.detail,j.montant].map(nettoyerPourExcel).join(";")+"\n";
-  });
-  telechargerExcel("KKF-JOURNAL-"+dateFichier+".xls", csv);
-  alert("Journal Excel téléchargé ✅");
-}
-
-/* === AJOUT SEULEMENT : SAUVEGARDE QUI RESTE APRES FERMETURE === */
-let enChargement=false;
-let timerSauvegarde=null;
-function sauvegarderAutoSilencieux(){
-  if(enChargement) return;
-  clearTimeout(timerSauvegarde);
-  timerSauvegarde=setTimeout(()=>{
-    try{
-      let lignes=[];
-      document.querySelectorAll('#tableau tr').forEach(tr=>{
-        let inputs=tr.querySelectorAll('input');
-        let img=tr.querySelector('img');
-        lignes.push({
-          produit: inputs[0]?inputs[0].value:"",
-          client: inputs[1]?inputs[1].value:"",
-          date: inputs[2]?inputs[2].value:"",
-          pa: tr.querySelector('.pa')?tr.querySelector('.pa').value:"0",
-          pv: tr.querySelector('.pv')?tr.querySelector('.pv').value:"0",
-          ini: tr.querySelector('.ini')?tr.querySelector('.ini').value:"10",
-          ent: tr.querySelector('.ent')?tr.querySelector('.ent').value:"0",
-          ven: tr.querySelector('.ven')?tr.querySelector('.ven').value:"0",
-          ret: tr.querySelector('.ret')?tr.querySelector('.ret').value:"0",
-          dette: tr.querySelector('.dette')?tr.querySelector('.dette').value:"0",
-          signature: img?img.src:""
-        });
-      });
-      let data={
-        lignes:lignes,
-        nomSociete: document.getElementById('nomSociete')?document.getElementById('nomSociete').value:"",
-        numSociete: document.getElementById('numSociete')?document.getElementById('numSociete').value:"",
-        pays: document.getElementById('pays')?document.getElementById('pays').value:"",
-        dateGarantie: document.getElementById('dateGarantie')?document.getElementById('dateGarantie').value:"",
-        dureeGarantie: document.getElementById('dureeGarantie')?document.getElementById('dureeGarantie').value:"30",
-        signatureRecu: document.getElementById('signatureValidee')?document.getElementById('signatureValidee').src:"",
-        dateSauvegarde: new Date().toLocaleString('fr-FR')
-      };
-      localStorage.setItem('kkf_data_v2', JSON.stringify(data));
-      let info=document.getElementById('infoSauvegardeAuto');
-      if(info) info.innerText="✅ Sauvegardé à "+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+" - Tout restera même si tu fermes";
-    }catch(e){}
-  }, 300);
-}
-function chargerDonneesSauvegardees(){
-  let brut=null;
-  try{ brut=localStorage.getItem('kkf_data_v2'); }catch(e){}
-  if(!brut) return false;
-  try{
-    let data=JSON.parse(brut);
-    if(!data || !data.lignes || data.lignes.length==0) return false;
-    enChargement=true;
-    document.getElementById('tableau').innerHTML="";
-    if(data.nomSociete) document.getElementById('nomSociete').value=data.nomSociete;
-    if(data.numSociete) document.getElementById('numSociete').value=data.numSociete;
-    if(data.pays) document.getElementById('pays').value=data.pays;
-    if(data.dateGarantie) document.getElementById('dateGarantie').value=data.dateGarantie;
-    if(data.dureeGarantie) document.getElementById('dureeGarantie').value=data.dureeGarantie;
-    data.lignes.forEach(d=>{
-      let tr=document.createElement('tr');
-      let sigHTML = d.signature ? '<img src="'+d.signature+'" class="signature-img"><br><button onclick="ouvrirSignatureLigne(this)">✍️ Re-signer</button>' : '<button onclick="ouvrirSignatureLigne(this)">✍️ Signer avec doigt</button>';
-      tr.innerHTML=`<td><input class="nomProduit" placeholder="Ex: Mixeur" oninput="majRecu();calcul()" value=""><br><input type="date" class="dateOp" value="${d.date||dateAujourdhuiISO()}" onchange="calcul()" style="font-size:12px"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro" oninput="majRecu()" value=""></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1">Retourné ↩️ Cassé</option><option value="1">Retourné ↩️ Ne marche pas</option><option value="1">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td>${sigHTML}</td>`;
-      document.getElementById('tableau').appendChild(tr);
-      let inputs=tr.querySelectorAll('input');
-      if(inputs[0]) inputs[0].value=d.produit||"";
-      if(inputs[1]) inputs[1].value=d.client||"";
-      if(tr.querySelector('.pa')) tr.querySelector('.pa').value=d.pa||"0";
-      if(tr.querySelector('.pv')) tr.querySelector('.pv').value=d.pv||"0";
-      if(tr.querySelector('.ini')) tr.querySelector('.ini').value=d.ini||"10";
-      if(tr.querySelector('.ent')) tr.querySelector('.ent').value=d.ent||"0";
-      if(tr.querySelector('.ven')) tr.querySelector('.ven').value=d.ven||"0";
-      if(tr.querySelector('.ret')) tr.querySelector('.ret').value=d.ret||"0";
-      if(tr.querySelector('.dette')) tr.querySelector('.dette').value=d.dette||"0";
-    });
-    if(data.signatureRecu && data.signatureRecu.length>20){
-      let img=document.getElementById('signatureValidee');
-      img.src=data.signatureRecu; img.style.display='block';
-    }
-    // Initialiser dernierEtat pour ne pas re-écrire le journal au chargement
-    dernierEtatLignes={};
-    document.querySelectorAll('#tableau tr').forEach((tr,idx)=>{
-      dernierEtatLignes["ligne"+idx]={ent:+(tr.querySelector('.ent')?.value||0), ven:+(tr.querySelector('.ven')?.value||0), ret:+(tr.querySelector('.ret')?.value||0), dette:tr.querySelector('.dette')?.value||"0"};
-    });
-    enChargement=false;
-    return true;
-  }catch(e){ enChargement=false; return false; }
-}
-
-if(modeSauve) appliquerMode(modeSauve);
-else modeAuto();
-setInterval(modeAuto,30000);
-let aDejaDesDonnees = chargerDonneesSauvegardees();
-if(!aDejaDesDonnees){ ajouterLigne();ajouterLigne();ajouterLigne(); }
-majRecu();
-document.getElementById('dateGarantie').valueAsDate=new Date();
-if(document.getElementById('filtreDate')) document.getElementById('filtreDate').value=dateAujourdhuiISO();
-calcul();
-afficherJournal();
-preparerCanvasSignature(document.getElementById('padSignature'));
-preparerCanvasSignature(document.getElementById('canvasSignatureLigne'));
-// Sauvegarde aussi quand tu changes société / pays / garantie
-['nomSociete','numSociete','pays','dateGarantie','dureeGarantie'].forEach(id=>{
-  let el=document.getElementById(id);
-  if(el) el.addEventListener('change', sauvegarderAutoSilencieux);
-});
+function ajouterJournal(type,produit,detail,montant){let now=new Date();let heure=now.toLocaleDateString('fr-FR')+' à '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});journalKKF.unshift({type:type,produit:produit||'-',detail:detail||'',montant:montant||'',heure:heure});if(journalKKF.length>500)journalKKF=journalKKF.slice(0,500);try{localStorage.setItem('kkf_journal',JSON.stringify(journalKKF));}catch(e){}afficherJournal();}
+function afficherJournal(){let div=document.getElementById('listeJournal');if(!div)return;let filtre=document.getElementById('filtreJournal')?document.getElementById('filtreJournal').value:'TOUS';let liste=journalKKF.filter(j=>filtre=='TOUS'||j.type==filtre);if(liste.length==0){div.innerHTML="Aucune opération pour ce filtre.";return;}let html="";liste.slice(0,100).forEach(j=>{let badge=j.type=='ENTREE'?'badge-entree':j.type=='VENTE'?'badge-vente':j.type=='RETOUR'?'badge-retour':j.type=='DETTE'?'badge-dette':'badge-systeme';html+='<div class="journal-ligne"><span class="'+badge+'">'+j.type+'</span> <b>'+j.heure+'</b> - <b>'+j.produit+'</b> : '+j.detail+' <b>'+j.montant+'</b></div>';});div.innerHTML=html;}
+function partagerJournalWhatsApp(){let lignes=[];journalKKF.slice(0,50).forEach(j=>{lignes.push(j.heure+" | "+j.type+" | "+j.produit+" | "+j.detail+" "+j.montant);});let txt="📒 JOURNAL KKF BUSINESS\n"+lignes.join("\n");window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");}
+function effacerJournal(){if(!confirm("Effacer tout le journal ?"))return;journalKKF=[];try{localStorage.removeItem('kkf_journal');}catch(e){}afficherJournal();}
+function surveillerJournal(){if(enChargement)return;let lignes=document.querySelectorAll('#tableau tr');lignes.forEach((tr,idx)=>{let nom=(tr.querySelector('.nomProduit')&&tr.querySelector('.nomProduit').value)||"Produit "+(idx+1);let ent=+(tr.querySelector('.ent')?.value||0);let ven=+(tr.querySelector('.ven')?.value||0);let retSelect=tr.querySelector('.ret');let ret=retSelect?(+retSelect.value||0):0;let motif=retSelect&&retSelect.selectedOptions[0]?(retSelect.selectedOptions[0].getAttribute('data-motif')||""):"";let dette=tr.querySelector('.dette')?.value||"0";let pv=+(tr.querySelector('.pv')?.value||0);let monnaie=document.getElementById('pays').value.split('|')[1]||"F";let cle="ligne"+idx;let ancien=dernierEtatLignes[cle]||{ent:0,ven:0,ret:0,dette:"0"};if(ent!=ancien.ent&&ent>ancien.ent)ajouterJournal('ENTREE',nom,'Entrée stock +'+(ent-ancien.ent),'');if(ven!=ancien.ven&&ven>ancien.ven)ajouterJournal('VENTE',nom,'Vente +'+(ven-ancien.ven)+' x '+pv+' '+monnaie,(ven-ancien.ven)*pv+' '+monnaie);if(ret!=ancien.ret&&ret>ancien.ret)ajouterJournal('RETOUR',nom,'Retour +'+(ret-ancien.ret)+' Motif : '+motif,'');if(dette!=ancien.dette&&dette=="1")ajouterJournal('DETTE',nom,'Client en dette - non payé',pv+' '+monnaie);dernierEtatLignes[cle]={ent:ent,ven:ven,ret:ret,dette:dette};});}
+let boutonSignatureActuel=null;let signatureEnCours=false,dernierX=0,dernierY=0;
+function preparerCanvasSignature(canvas){if(!canvas)return;let ctx=canvas.getContext('2d');ctx.strokeStyle="#000";ctx.lineWidth=2.5;ctx.lineCap="round";ctx.lineJoin="round";function pos(e){let r=canvas.getBoundingClientRect();let t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(canvas.width/r.width),y:(t.clientY-r.top)*(canvas.height/r.height)};}function debut(e){e.preventDefault();signatureEnCours=true;let p=pos(e);dernierX=p.x;dernierY=p.y;}function bouge(e){if(!signatureEnCours)return;e.preventDefault();let p=pos(e);ctx.beginPath();ctx.moveTo(dernierX,dernierY);ctx.lineTo(p.x,p.y);ctx.stroke();dernierX=p.x;dernierY=p.y;}function fin(e){signatureEnCours=false;}canvas.addEventListener('mousedown',debut);canvas.addEventListener('mousemove',bouge);canvas.addEventListener('mouseup',fin);canvas.addEventListener('mouseleave',fin);canvas.addEventListener('touchstart',debut,{passive:false});canvas.addEventListener('touchmove',bouge,{passive:false});canvas.addEventListener('touchend',fin);}
+function effacerPadSignature(){let c=document.getElementById('padSignature');c.getContext('2d').clearRect(0,0,c.width,c.height);document.getElementById('signatureValidee').style.display='none';sauvegarderAutoSilencieux();}
+function validerPadSignature(){let c=document.getElementById('padSignature');let img=document.getElementById('signatureValidee');img.src=c.toDataURL("image/png");img.style.display='block';ajouterJournal('SYSTEME','Signature','Vendeur a signé le reçu avec le doigt','');sauvegarderAutoSilencieux();alert("Signature validée ✅");}
+function ouvrirSignatureLigne(btn){boutonSignatureActuel=btn;let c=document.getElementById('canvasSignatureLigne');c.getContext('2d').clearRect(0,0,c.width,c.height);document.getElementById('modalSignature').style.display='flex';}
+function effacerSignatureLigne(){let c=document.getElementById('canvasSignatureLigne');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+function validerSignatureLigne(){if(!boutonSignatureActuel)return;let c=document.getElementById('canvasSignatureLigne');let url=c.toDataURL("image/png");let parent=boutonSignatureActuel.parentElement;parent.innerHTML='<img src="'+url+'" class="signature-img"><br><button onclick="ouvrirSignatureLigne(this)">✍️ Re-signer</button>';ajouterJournal('SYSTEME','Signature','Signature doigt validée sur une ligne','');fermerSignatureLigne();sauvegarderAutoSilencieux();}
+function fermerSignatureLigne(){document.getElementById('modalSignature').style.display='none';}
+function nettoyerPourExcel(txt){if(txt==null)return"";return String(txt).replace(/"/g,'""').replace(/\n/g,' ').replace(/\r/g,' ').trim();}
+function telechargerExcel(nomFichier,contenuCSV){let blob=new Blob(["\uFEFF"+contenuCSV],{type:"application/vnd.ms-excel;charset=utf-8;"});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nomFichier;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function exporterExcel(){let nom=document.getElementById('nomSociete')?(document.getElementById('nomSociete').value||"KKF"):"KKF";let now=new Date();let dateFichier=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,'0')+"-"+String(now.getDate()).padStart(2,'0');let csv="";csv+="KKF BUSINESS - "+nettoyerPourExcel(nom)+"\n";csv+="Exporte le : "+now.toLocaleDateString('fr-FR')+" a "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+"\n";csv+=nettoyerPourExcel(document.getElementById('bilan').innerText)+"\n\n";csv+="VENTES / STOCK\n";csv+="Produit;Date;Client / Tel;Prix Achat;Prix Vente;Benefice;Stock Initial;Entree;Vendu;Retour;Stock Final;Dette;Signature\n";document.querySelectorAll('#tableau tr').forEach(tr=>{let inputs=tr.querySelectorAll('input');let produit=inputs[0]?inputs[0].value:"";let dateOp=inputs[1]?inputs[1].value:"";let client=inputs[2]?inputs[2].value:"";let pa=tr.querySelector('.pa')?tr.querySelector('.pa').value:"";let pv=tr.querySelector('.pv')?tr.querySelector('.pv').value:"";let ben=tr.querySelector('.ben')?tr.querySelector('.ben').innerText:"";let ini=tr.querySelector('.ini')?tr.querySelector('.ini').value:"";let ent=tr.querySelector('.ent')?tr.querySelector('.ent').value:"";let ven=tr.querySelector('.ven')?tr.querySelector('.ven').value:"";let ret=tr.querySelector('.ret')?tr.querySelector('.ret').value:"";let fin=tr.querySelector('.fin')?tr.querySelector('.fin').innerText:"";let dette=tr.querySelector('.dette')?(tr.querySelector('.dette').value=="1"?"Dette":"Paye"):"";let sig=tr.querySelector('img')?"Signe":"Pas signe";csv+=[produit,dateOp,client,pa,pv,ben,ini,ent,ven,ret,fin,dette,sig].map(nettoyerPourExcel).join(";")+"\n";});csv+="\nBILAN\n";csv+="Bilan Jour;"+nettoyerPourExcel(document.getElementById('bilanJour').innerText)+"\n";csv+="Bilan Semaine;"+nettoyerPourExcel(document.getElementById('bilanSemaine').innerText)+"\n";csv+="Bilan Mois;"+nettoyerPourExcel(document.getElementById('bilanMois').innerText)+"\n";csv+="Bilan Annee;"+nettoyerPourExcel(document.getElementById('bilanAnnee').innerText)+"\n";csv+="\nJOURNAL AUTOMATIQUE\n";csv+="Heure;Type;Produit;Detail;Montant\n";journalKKF.forEach(j=>{csv+=[j.heure,j.type,j.produit,j.detail,j.montant].map(nettoyerPourExcel).join(";")+"\n";});telechargerExcel("KKF-BUSINESS-"+dateFichier+".xls",csv);ajouterJournal('SYSTEME','Export Excel','Exportation vers Excel reussie','');alert("Excel téléchargé ✅ Ouvre-le avec Excel ou Google Sheets");}
+function exporterJournalExcel(){let now=new Date();let dateFichier=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,'0')+"-"+String(now.getDate()).padStart(2,'0');let csv="JOURNAL KKF BUSINESS\n";csv+="Exporte le : "+now.toLocaleDateString('fr-FR')+" a "+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+"\n\n";csv+="Heure;Type;Produit;Detail;Montant\n";journalKKF.forEach(j=>{csv+=[j.heure,j.type,j.produit,j.detail,j.montant].map(nettoyerPourExcel).join(";")+"\n";});telechargerExcel("KKF-JOURNAL-"+dateFichier+".xls",csv);alert("Journal Excel téléchargé ✅");}
+let enChargement=false;let timerSauvegarde=null;
+function sauvegarderAutoSilencieux(){if(enChargement)return;clearTimeout(timerSauvegarde);timerSauvegarde=setTimeout(()=>{try{let lignes=[];document.querySelectorAll('#tableau tr').forEach(tr=>{let inputs=tr.querySelectorAll('input');let img=tr.querySelector('img');let retSel=tr.querySelector('.ret');lignes.push({produit:inputs[0]?inputs[0].value:"",date:inputs[1]?inputs[1].value:"",client:inputs[2]?inputs[2].value:"",pa:tr.querySelector('.pa')?tr.querySelector('.pa').value:"0",pv:tr.querySelector('.pv')?tr.querySelector('.pv').value:"0",ini:tr.querySelector('.ini')?tr.querySelector('.ini').value:"10",ent:tr.querySelector('.ent')?tr.querySelector('.ent').value:"0",ven:tr.querySelector('.ven')?tr.querySelector('.ven').value:"0",ret:retSel?retSel.value:"0",retMotif:retSel&&retSel.selectedOptions[0]?(retSel.selectedOptions[0].getAttribute('data-motif')||""):"",dette:tr.querySelector('.dette')?tr.querySelector('.dette').value:"0",signature:img?img.src:""});});let data={lignes:lignes,nomSociete:document.getElementById('nomSociete')?document.getElementById('nomSociete').value:"",numSociete:document.getElementById('numSociete')?document.getElementById('numSociete').value:"",pays:document.getElementById('pays')?document.getElementById('pays').value:"",dateGarantie:document.getElementById('dateGarantie')?document.getElementById('dateGarantie').value:"",dureeGarantie:document.getElementById('dureeGarantie')?document.getElementById('dureeGarantie').value:"30",signatureRecu:document.getElementById('signatureValidee')?document.getElementById('signatureValidee').src:"",dateSauvegarde:new Date().toLocaleString('fr-FR')};localStorage.setItem('kkf_data_v2',JSON.stringify(data));let info=document.getElementById('infoSauvegardeAuto');if(info)info.innerText="✅ Sauvegardé à "+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+" - Tout restera même si tu fermes";}catch(e){}},300);}
+function chargerDonneesSauvegardees(){let brut=null;try{brut=localStorage.getItem('kkf_data_v2');}catch(e){}if(!brut)return false;try{let data=JSON.parse(brut);if(!data||!data.lignes||data.lignes.length==0)return false;enChargement=true;document.getElementById('tableau').innerHTML="";if(data.nomSociete)document.getElementById('nomSociete').value=data.nomSociete;if(data.numSociete)document.getElementById('numSociete').value=data.numSociete;if(data.pays)document.getElementById('pays').value=data.pays;if(data.dateGarantie)document.getElementById('dateGarantie').value=data.dateGarantie;if(data.dureeGarantie)document.getElementById('dureeGarantie').value=data.dureeGarantie;data.lignes.forEach(d=>{let tr=document.createElement('tr');let sigHTML=d.signature?'<img src="'+d.signature+'" class="signature-img"><br><button onclick="ouvrirSignatureLigne(this)">✍️ Re-signer</button>':'<button onclick="ouvrirSignatureLigne(this)">✍️ Signer avec doigt</button>';tr.innerHTML=`<td><input class="nomProduit" placeholder="Ex: Mixeur" oninput="majRecu();calcul()" value=""><br><input type="date" class="dateOp" value="${d.date||dateAujourdhuiISO()}" onchange="calcul()" style="font-size:12px"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro" oninput="majRecu()" value=""></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1" data-motif="Cassé">Retourné ↩️ Cassé</option><option value="1" data-motif="Ne marche pas">Retourné ↩️ Ne marche pas</option><option value="1" data-motif="Changé d avis">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td>${sigHTML}</td><td><button onclick="supprimerLigne(this)" class="btn-danger">🗑️ Supprimer</button></td>`;document.getElementById('tableau').appendChild(tr);let inputs=tr.querySelectorAll('input');if(inputs[0])inputs[0].value=d.produit||"";if(inputs[1])inputs[1].value=d.date||"";if(inputs[2])inputs[2].value=d.client||"";if(tr.querySelector('.pa'))tr.querySelector('.pa').value=d.pa||"0";if(tr.querySelector('.pv'))tr.querySelector('.pv').value=d.pv||"0";if(tr.querySelector('.ini'))tr.querySelector('.ini').value=d.ini||"10";if(tr.querySelector('.ent'))tr.querySelector('.ent').value=d.ent||"0";if(tr.querySelector('.ven'))tr.querySelector('.ven').value=d.ven||"0";if(tr.querySelector('.ret'))tr.querySelector('.ret').value=d.ret||"0";if(tr.querySelector('.dette'))tr.querySelector('.dette').value=d.dette||"0";});if(data.signatureRecu&&data.signatureRecu.length>20){let img=document.getElementById('signatureValidee');img.src=data.signatureRecu;img.style.display='block';}dernierEtatLignes={};document.querySelectorAll('#tableau tr').forEach((tr,idx)=>{dernierEtatLignes["ligne"+idx]={ent:+(tr.querySelector('.ent')?.value||0),ven:+(tr.querySelector('.ven')?.value||0),ret:+(tr.querySelector('.ret')?.value||0),dette:tr.querySelector('.dette')?.value||"0"};});enChargement=false;return true;}catch(e){enChargement=false;return false;}}
+function effacerToutesDonnees(){if(!confirm("⚠️ ATTENTION : Effacer TOUTES tes données ? Ventes, Journal, Signatures, tout sera supprimé. C'est définitif !"))return;if(!confirm("Tu es sûr ? On ne peut pas récupérer après."))return;try{localStorage.removeItem('kkf_data_v2');localStorage.removeItem('kkf_journal');localStorage.removeItem('kkf');localStorage.removeItem('kkf_mode');}catch(e){}journalKKF=[];dernierEtatLignes={};document.getElementById('tableau').innerHTML="";document.getElementById('nomSociete').value="";document.getElementById('numSociete').value="";effacerPadSignature();ajouterLigne();afficherJournal();calcul();alert("Toutes tes données sont effacées ✅");}
+if(modeSauve)appliquerMode(modeSauve);else modeAuto();setInterval(modeAuto,30000);let aDejaDesDonnees=chargerDonneesSauvegardees();if(!aDejaDesDonnees){ajouterLigne();}majRecu();document.getElementById('dateGarantie').valueAsDate=new Date();if(document.getElementById('filtreDate'))document.getElementById('filtreDate').value=dateAujourdhuiISO();calcul();afficherJournal();preparerCanvasSignature(document.getElementById('padSignature'));preparerCanvasSignature(document.getElementById('canvasSignatureLigne'));['nomSociete','numSociete','pays','dateGarantie','dureeGarantie'].forEach(id=>{let el=document.getElementById(id);if(el)el.addEventListener('change',sauvegarderAutoSilencieux);});if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
 </script>
 <div style="text-align:center; background:white; padding:20px; border-radius:20px; margin:20px; border:3px solid gold">
 <h3 style="color:#B8860B">📱 SCANNEZ-MOI !</h3>
