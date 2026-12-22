@@ -1,11 +1,15 @@
 {
-  "name": "KKF BUSINESS - KONAN KOUAME FELIX",
+  "id": "./kkf.html",
+  "name": "KKF BUSINESS - KONAN KOUAME FELIX 2026",
   "short_name": "KKF BUSINESS",
   "description": "KKF BUSINESS par KONAN KOUAME FELIX. Gere tes ventes, ton stock, ton bilan et ton graphique.",
-  "start_url": "kkf.html",
+  "lang": "fr",
+  "start_url": "./kkf.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#000000",
-  "theme_color": "#FFD700",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "icon-192.png",
@@ -17,7 +21,19 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
