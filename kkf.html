@@ -291,8 +291,97 @@ Merci de votre confiance, <b id="recuMerciClient">___________</b> !<br>
 </div>
 </div>
 <script>
-const TRAD={fr:{chargement:"Chargement de KKF BUSINESS..."},en:{chargement:"Loading KKF BUSINESS..."},es:{chargement:"Cargando KKF BUSINESS..."},ar:{chargement:"جارٍ تحميل KKF BUSINESS..."},pt:{chargement:"Carregando KKF BUSINESS..."}};
-function traduire(){let l=document.getElementById('langue').value;let sel=document.getElementById('dureeGarantie');if(l=='en'){sel.options[0].text="2 Weeks";sel.options[1].text="1 Month";sel.options[2].text="3 Months";sel.options[3].text="6 Months";sel.options[4].text="1 Year";sel.options[5].text="2 Years";}else if(l=='es'){sel.options[0].text="2 Semanas";sel.options[1].text="1 Mes";sel.options[2].text="3 Meses";sel.options[3].text="6 Meses";sel.options[4].text="1 Año";sel.options[5].text="2 Años";}else if(l=='ar'){sel.options[0].text="أسبوعان";sel.options[1].text="شهر واحد";sel.options[2].text="3 أشهر";sel.options[3].text="6 أشهر";sel.options[4].text="سنة واحدة";sel.options[5].text="سنتان";}else{sel.options[0].text="2 Semaines";sel.options[1].text="1 Mois";sel.options[2].text="3 Mois";sel.options[3].text="6 Mois";sel.options[4].text="1 An";sel.options[5].text="2 Ans";}if(l=='ar')document.body.dir='rtl';else document.body.dir='ltr';}
+// ===== TRADUCTION KKF VRAIE - MARCHE SANS INTERNET =====
+const DICO = {
+"Bienvenue, Patron KKF !":{en:"Welcome, Boss KKF !",es:"¡Bienvenido, Jefe KKF !",ar:"أهلاً بك، رئيس KKF !",pt:"Bem-vindo, Chefe KKF !",de:"Willkommen, Chef KKF !",it:"Benvenuto, Capo KKF !"},
+"Chargement de KKF BUSINESS...":{en:"Loading KKF BUSINESS...",es:"Cargando KKF BUSINESS...",ar:"جارٍ تحميل KKF BUSINESS...",pt:"Carregando KKF BUSINESS..."},
+"Fonctionne sans internet":{en:"Works without internet",es:"Funciona sin internet",ar:"يعمل بدون إنترنت",pt:"Funciona sem internet"},
+"Application Internationale":{en:"International Application",es:"Aplicación Internacional",ar:"تطبيق دولي",pt:"Aplicação Internacional"},
+"ENTRER DANS MON BUSINESS":{en:"ENTER MY BUSINESS",es:"ENTRAR A MI NEGOCIO",ar:"ادخل إلى عملي",pt:"ENTRAR NO MEU NEGÓCIO"},
+"Application Sans Internet":{en:"App Without Internet",es:"Aplicación Sin Internet",ar:"تطبيق بدون إنترنت",pt:"Aplicação Sem Internet"},
+"MODE NUIT / ☀️ MODE JOUR":{en:"NIGHT MODE / DAY MODE",es:"MODO NOCHE / MODO DÍA",ar:"الوضع الليلي / الوضع النهاري"},
+"REMETTRE AUTO":{en:"RESET AUTO",es:"VOLVER A AUTO",ar:"إعادة تلقائي"},
+"Nom de la Société :":{en:"Company Name :",es:"Nombre de la Empresa :",ar:"اسم الشركة :",pt:"Nome da Empresa :"},
+"Numéro de la Société :":{en:"Company Number :",es:"Número de la Empresa :",ar:"رقم الشركة :",pt:"Número da Empresa :"},
+"Traduction :":{en:"Translation :",es:"Traducción :",ar:"الترجمة :",pt:"Tradução :"},
+"Pays du Client :":{en:"Client Country :",es:"País del Cliente :",ar:"بلد العميل :",pt:"País do Cliente :"},
+"AJOUTER UNE VENTE":{en:"ADD A SALE",es:"AGREGAR UNA VENTA",ar:"إضافة بيع",pt:"ADICIONAR UMA VENDA"},
+"SAUVEGARDER (Sans Internet)":{en:"SAVE (Without Internet)",es:"GUARDAR (Sin Internet)",ar:"حفظ (بدون إنترنت)",pt:"SALVAR (Sem Internet)"},
+"EXPORTER VERS EXCEL":{en:"EXPORT TO EXCEL",es:"EXPORTAR A EXCEL",ar:"تصدير إلى إكسل",pt:"EXPORTAR PARA EXCEL"},
+"JOURNAL AUTOMATIQUE KKF":{en:"KKF AUTOMATIC JOURNAL",es:"DIARIO AUTOMÁTICO KKF",ar:"سجل KKF التلقائي",pt:"DIÁRIO AUTOMÁTICO KKF"},
+"BILAN AUTOMATIQUE KKF":{en:"KKF AUTOMATIC BALANCE",es:"BALANCE AUTOMÁTICO KKF",ar:"ميزان KKF التلقائي",pt:"BALANÇO AUTOMÁTICO KKF"},
+"GRAPHIQUE KKF - TON ARGENT EN DESSIN":{en:"KKF CHART - YOUR MONEY IN DRAWING",es:"GRÁFICO KKF - TU DINERO EN DIBUJO",ar:"رسم KKF - أموالك بالرسم",pt:"GRÁFICO KKF - SEU DINHEIRO EM DESENHO"},
+"PARTAGER JOURNAL":{en:"SHARE JOURNAL",es:"COMPARTIR DIARIO",ar:"مشاركة السجل",pt:"COMPARTILHAR DIÁRIO"},
+"EFFACER JOURNAL":{en:"CLEAR JOURNAL",es:"BORRAR DIARIO",ar:"مسح السجل",pt:"APAGAR DIÁRIO"},
+"JOURNAL EN EXCEL":{en:"JOURNAL IN EXCEL",es:"DIARIO EN EXCEL",ar:"السجل في إكسل",pt:"DIÁRIO EM EXCEL"},
+"AUJOURD'HUI":{en:"TODAY",es:"HOY",ar:"اليوم",pt:"HOJE"},
+"CETTE SEMAINE":{en:"THIS WEEK",es:"ESTA SEMANA",ar:"هذا الأسبوع",pt:"ESTA SEMANA"},
+"PARTAGER BILAN SUR WHATSAPP":{en:"SHARE BALANCE ON WHATSAPP",es:"COMPARTIR BALANCE EN WHATSAPP",ar:"مشاركة الميزان على واتساب",pt:"COMPARTILHAR BALANÇO NO WHATSAPP"},
+"IMPRIMER BILAN EN PDF":{en:"PRINT BALANCE IN PDF",es:"IMPRIMIR BALANCE EN PDF",ar:"طباعة الميزان PDF",pt:"IMPRIMIR BALANÇO EM PDF"},
+"PAR JOUR":{en:"BY DAY",es:"POR DÍA",ar:"حسب اليوم",pt:"POR DIA"},
+"PAR SEMAINE":{en:"BY WEEK",es:"POR SEMANA",ar:"حسب الأسبوع",pt:"POR SEMANA"},
+"PAR MOIS":{en:"BY MONTH",es:"POR MES",ar:"حسب الشهر",pt:"POR MÊS"},
+"PAR PRODUIT":{en:"BY PRODUCT",es:"POR PRODUCTO",ar:"حسب المنتج",pt:"POR PRODUTO"},
+"PARTAGER GRAPHIQUE":{en:"SHARE CHART",es:"COMPARTIR GRÁFICO",ar:"مشاركة الرسم",pt:"COMPARTILHAR GRÁFICO"},
+"IMPRIMER GRAPHIQUE":{en:"PRINT CHART",es:"IMPRIMIR GRÁFICO",ar:"طباعة الرسم",pt:"IMPRIMIR GRÁFICO"},
+"IMPRIMER EN PDF":{en:"PRINT IN PDF",es:"IMPRIMIR EN PDF",ar:"طباعة PDF",pt:"IMPRIMIR EM PDF"},
+"PARTAGER WHATSAPP":{en:"SHARE WHATSAPP",es:"COMPARTIR WHATSAPP",ar:"مشاركة واتساب",pt:"COMPARTILHAR WHATSAPP"},
+"PARTAGER AUTRE":{en:"SHARE OTHER",es:"COMPARTIR OTRO",ar:"مشاركة أخرى",pt:"COMPARTILHAR OUTRO"},
+"Effacer signature":{en:"Clear signature",es:"Borrar firma",ar:"مسح التوقيع",pt:"Apagar assinatura"},
+"Valider signature":{en:"Validate signature",es:"Validar firma",ar:"تأكيد التوقيع",pt:"Validar assinatura"}
+};
+let TEXTES_FR = {};
+function sauvegarderTextesFR(){
+  document.querySelectorAll('body *').forEach(el=>{
+    if(el.children.length===0){
+      let t = el.textContent.trim();
+      if(t && !TEXTES_FR[t]) TEXTES_FR[t]=t;
+    }
+    if(el.placeholder && !TEXTES_FR['PH_'+el.placeholder]) TEXTES_FR['PH_'+el.placeholder]=el.placeholder;
+  });
+}
+function traduire(){
+  let l=document.getElementById('langue').value;
+  sauvegarderTextesFR();
+  // Textes
+  document.querySelectorAll('body *').forEach(el=>{
+    if(el.children.length===0){
+      let txt = el.textContent.trim();
+      // retrouver l'original français
+      let original = txt;
+      // si on est déjà traduit, retrouver le FR via DICO inverse
+      for(let fr in DICO){
+        if(DICO[fr][l]===txt){ original=fr; break; }
+        if(TEXTES_FR[txt]){ original=TEXTES_FR[txt]; }
+      }
+      if(l==='fr'){ if(TEXTES_FR[original]) el.textContent = TEXTES_FR[original]; }
+      else if(DICO[original] && DICO[original][l]){ el.textContent = el.textContent.replace(txt, DICO[original][l]); }
+    }
+  });
+  // Placeholders
+  document.querySelectorAll('input[placeholder]').forEach(inp=>{
+    if(!inp.dataset.fr) inp.dataset.fr = inp.placeholder;
+    if(l==='fr') inp.placeholder = inp.dataset.fr;
+    else {
+      if(inp.dataset.fr==="Écris le nom de ta société" && l==='en') inp.placeholder="Write your company name";
+      if(inp.dataset.fr==="Ex: +225 / +212 ..." && l==='en') inp.placeholder="Ex: +225 / +212 ...";
+      if(inp.dataset.fr==="Ex: Mixeur" && l==='en') inp.placeholder="Ex: Mixer";
+      if(inp.dataset.fr==="Nom + Numéro" && l==='en') inp.placeholder="Name + Number";
+    }
+  });
+  let sel=document.getElementById('dureeGarantie');
+  if(sel){
+    if(l=='en'){sel.options[0].text="2 Weeks";sel.options[1].text="1 Month";sel.options[2].text="3 Months";sel.options[3].text="6 Months";sel.options[4].text="1 Year";sel.options[5].text="2 Years";}
+    else if(l=='es'){sel.options[0].text="2 Semanas";sel.options[1].text="1 Mes";sel.options[2].text="3 Meses";sel.options[3].text="6 Meses";sel.options[4].text="1 Año";sel.options[5].text="2 Años";}
+    else if(l=='ar'){sel.options[0].text="أسبوعان";sel.options[1].text="شهر واحد";sel.options[2].text="3 أشهر";sel.options[3].text="6 أشهر";sel.options[4].text="سنة واحدة";sel.options[5].text="سنتان";}
+    else if(l=='pt'){sel.options[0].text="2 Semanas";sel.options[1].text="1 Mês";sel.options[2].text="3 Meses";sel.options[3].text="6 Meses";sel.options[4].text="1 Ano";sel.options[5].text="2 Anos";}
+    else{sel.options[0].text="2 Semaines";sel.options[1].text="1 Mois";sel.options[2].text="3 Mois";sel.options[3].text="6 Mois";sel.options[4].text="1 An";sel.options[5].text="2 Ans";}
+  }
+  if(l=='ar')document.body.dir='rtl';else document.body.dir='ltr';
+  try{localStorage.setItem('kkf_langue',l);}catch(e){}
+  // Re-mettre les boutons qui ont été recalculés
+  setTimeout(()=>{ if(typeof calcul==='function') calcul(); },100);
+}
 function entrerDansApp(){document.getElementById('splash').style.display='none';document.getElementById('app').style.display='block';}
 function changerPays(){let v=document.getElementById('pays').value.split('|');document.getElementById('infoPays').innerText="Pays : "+v[2]+" | Indicatif : "+v[0]+" | Monnaie : "+v[1];document.getElementById('ind').innerText=v[0];document.getElementById('recuPays').innerText=v[2];majRecu();}
 function majSociete(){let nom=document.getElementById('nomSociete').value||"Nom de la Société";let num=document.getElementById('numSociete').value||"____________";document.getElementById('recuNomSociete').innerText=nom;document.getElementById('recuMerciSociete').innerText=nom;document.getElementById('recuNumSociete').innerText=num;document.getElementById('recuMerciNum').innerText=num;sauvegarderAutoSilencieux();}
@@ -347,6 +436,8 @@ function sauvegarderAutoSilencieux(){if(enChargement)return;clearTimeout(timerSa
 function chargerDonneesSauvegardees(){let brut=null;try{brut=localStorage.getItem('kkf_data_v2');}catch(e){}if(!brut)return false;try{let data=JSON.parse(brut);if(!data||!data.lignes||data.lignes.length==0)return false;enChargement=true;document.getElementById('tableau').innerHTML="";if(data.nomSociete)document.getElementById('nomSociete').value=data.nomSociete;if(data.numSociete)document.getElementById('numSociete').value=data.numSociete;if(data.pays)document.getElementById('pays').value=data.pays;if(data.dateGarantie)document.getElementById('dateGarantie').value=data.dateGarantie;if(data.dureeGarantie)document.getElementById('dureeGarantie').value=data.dureeGarantie;data.lignes.forEach(d=>{let tr=document.createElement('tr');let sigHTML=d.signature?'<img src="'+d.signature+'" class="signature-img"><br><button onclick="ouvrirSignatureLigne(this)">✍️ Re-signer</button>':'<button onclick="ouvrirSignatureLigne(this)">✍️ Signer avec doigt</button>';tr.innerHTML=`<td><input class="nomProduit" placeholder="Ex: Mixeur" oninput="majRecu();calcul()" value=""><br><input type="date" class="dateOp" value="${d.date||dateAujourdhuiISO()}" onchange="calcul()" style="font-size:12px"><br><button onclick="alert('Photo ajoutée 📸')">📸 Photo</button></td><td><input placeholder="Nom + Numéro" oninput="majRecu()" value=""></td><td><input type="number" class="pa" value="0" oninput="calcul()"></td><td><input type="number" class="pv" value="0" oninput="calcul()"></td><td class="ben">0</td><td><input type="number" class="ini" value="10" oninput="calcul()"></td><td><input type="number" class="ent" value="0" oninput="calcul()"></td><td><input type="number" class="ven" value="0" oninput="calcul()"></td><td><select class="ret" onchange="calcul()"><option value="0">Pas de retour ✅</option><option value="1" data-motif="Cassé">Retourné ↩️ Cassé</option><option value="1" data-motif="Ne marche pas">Retourné ↩️ Ne marche pas</option><option value="1" data-motif="Changé d avis">Retourné ↩️ Changé d avis</option></select></td><td class="fin">10</td><td><select class="dette" onchange="calcul()"><option value="0">Payé ✅</option><option value="1">Dette ❌</option></select></td><td>${sigHTML}</td><td><button onclick="supprimerLigne(this)" class="btn-danger">🗑️ Supprimer</button></td>`;document.getElementById('tableau').appendChild(tr);let inputs=tr.querySelectorAll('input');if(inputs[0])inputs[0].value=d.produit||"";if(inputs[1])inputs[1].value=d.date||"";if(inputs[2])inputs[2].value=d.client||"";if(tr.querySelector('.pa'))tr.querySelector('.pa').value=d.pa||"0";if(tr.querySelector('.pv'))tr.querySelector('.pv').value=d.pv||"0";if(tr.querySelector('.ini'))tr.querySelector('.ini').value=d.ini||"10";if(tr.querySelector('.ent'))tr.querySelector('.ent').value=d.ent||"0";if(tr.querySelector('.ven'))tr.querySelector('.ven').value=d.ven||"0";if(tr.querySelector('.ret'))tr.querySelector('.ret').value=d.ret||"0";if(tr.querySelector('.dette'))tr.querySelector('.dette').value=d.dette||"0";});if(data.signatureRecu&&data.signatureRecu.length>20){let img=document.getElementById('signatureValidee');img.src=data.signatureRecu;img.style.display='block';}dernierEtatLignes={};document.querySelectorAll('#tableau tr').forEach((tr,idx)=>{dernierEtatLignes["ligne"+idx]={ent:+(tr.querySelector('.ent')?.value||0),ven:+(tr.querySelector('.ven')?.value||0),ret:+(tr.querySelector('.ret')?.value||0),dette:tr.querySelector('.dette')?.value||"0"};});enChargement=false;return true;}catch(e){enChargement=false;return false;}}
 function effacerToutesDonnees(){if(!confirm("⚠️ ATTENTION : Effacer TOUTES tes données ? Ventes, Journal, Signatures, tout sera supprimé. C'est définitif !"))return;if(!confirm("Tu es sûr ? On ne peut pas récupérer après."))return;try{localStorage.removeItem('kkf_data_v2');localStorage.removeItem('kkf_journal');localStorage.removeItem('kkf');localStorage.removeItem('kkf_mode');}catch(e){}journalKKF=[];dernierEtatLignes={};document.getElementById('tableau').innerHTML="";document.getElementById('nomSociete').value="";document.getElementById('numSociete').value="";effacerPadSignature();ajouterLigne();afficherJournal();calcul();alert("Toutes tes données sont effacées ✅");}
 if(modeSauve)appliquerMode(modeSauve);else modeAuto();setInterval(modeAuto,30000);let aDejaDesDonnees=chargerDonneesSauvegardees();if(!aDejaDesDonnees){ajouterLigne();}majRecu();document.getElementById('dateGarantie').valueAsDate=new Date();if(document.getElementById('filtreDate'))document.getElementById('filtreDate').value=dateAujourdhuiISO();calcul();afficherJournal();preparerCanvasSignature(document.getElementById('padSignature'));preparerCanvasSignature(document.getElementById('canvasSignatureLigne'));['nomSociete','numSociete','pays','dateGarantie','dureeGarantie'].forEach(id=>{let el=document.getElementById(id);if(el)el.addEventListener('change',sauvegarderAutoSilencieux);});if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
+// Restaurer langue choisie
+try{let lg=localStorage.getItem('kkf_langue');if(lg){document.getElementById('langue').value=lg; setTimeout(traduire,500);}}catch(e){}
 </script>
 <div style="text-align:center; background:white; padding:20px; border-radius:20px; margin:20px; border:3px solid gold">
 <h3 style="color:#B8860B">📱 SCANNEZ-MOI !</h3>
