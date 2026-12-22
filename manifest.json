@@ -1,15 +1,21 @@
 {
-  "id": "./kkf.html",
+  "id": "/KKF-business/kkf.html",
   "name": "KKF BUSINESS - KONAN KOUAME FELIX 2026",
   "short_name": "KKF BUSINESS",
-  "description": "KKF BUSINESS par KONAN KOUAME FELIX. Gere tes ventes, ton stock, ton bilan et ton graphique.",
+  "description": "KKF BUSINESS par KONAN KOUAME FELIX. Gere tes ventes, ton stock, ton benefice, tes dettes, tes recus de garantie avec signature et ton bilan jour, semaine, mois, annee. Fonctionne sans internet. 100% gratuit.",
   "lang": "fr",
-  "start_url": "./kkf.html",
-  "scope": "./",
+  "dir": "ltr",
+  "start_url": "/KKF-business/kkf.html",
+  "scope": "/KKF-business/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
+  "categories": ["business", "finance", "productivity"],
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "icons": [
     {
       "src": "icon-192.png",
@@ -34,6 +40,22 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "KKF BUSINESS - Accueil"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "KKF BUSINESS - Tableau de bord"
     }
   ]
 }
